@@ -21,14 +21,16 @@ wp-content/*/*
 # !wp-content/uploads/*
 
 # Include theme
-!wp-content/themes/wp-twig
-!wp-content/themes/wp-twig-child
+!wp-content/themes/astra
+!wp-content/themes/spectra-one
 
 # Include plugins
 #!wp-content/plugins/wp_twig_lazy_blocks
-!wp-content/plugins/advanced-custom-fields-pro
-!wp-content/plugins/woocommerce
-!wp-content/plugins/wordpress-importer
+!wp-content/plugins/astra-addon
+!wp-content/plugins/astra-pro-sites
+!wp-content/plugins/spectra-pro
+!wp-content/plugins/ultimate-addons-for-gutenberg
+
 
 ## Wocoomerce
 wp-content/uploads
