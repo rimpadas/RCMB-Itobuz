@@ -23,4 +23,5 @@ wp db create --allow-root
 
 
 ## Docker image build and push 
-docker buildx build --platform linux/amd64,linux/arm64 -t itobuz/wp-twig-pub:php-8.3 --push .
+docker build  .
+docker buildx build --platform linux/amd64,linux/arm64 -t itobuz/wp-twig-pub:php-8.4 --push .

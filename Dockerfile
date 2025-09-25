@@ -9,15 +9,8 @@ RUN apt-get install -y software-properties-common apt-transport-https -y
 RUN add-apt-repository ppa:ondrej/php
 RUN apt-get update
 
-# php 8.3
-RUN apt install -y php8.3 php8.3-mysql php8.3-curl php8.3-dom php8.3-mbstring php8.3-zip php8.3-imagick libapache2-mod-php8.3 php8.3-intl
-# php8.3 libapache2-mod-php php8.3-common php8.3-cli php8.3-mbstring php8.3-bcmath php8.3-fpm php8.3-mysql php8.3-zip php8.3-gd php8.3-curl php8.3-xml
-
-# Install php version 7.4
-# RUN apt install -y php7.4 php7.4-mysql php7.4-curl php7.4-dom php7.4-mbstring php7.4-zip php7.4-imagick libapache2-mod-php7.4 php7.4-intl
-
-# Install php version 5.6.40
-# RUN apt install -y php5.6 php5.6-mysql php5.6-curl php5.6-dom php5.6-mbstring php5.6-zip php5.6-imagick libapache2-mod-php5.6 php5.6-intl
+# php 8.4
+RUN apt install -y php8.4 php8.4-mysql php8.4-curl php8.4-dom php8.4-mbstring php8.4-zip php8.4-imagick libapache2-mod-php8.4 php8.4-intl
 
 # Install WP CLI
 RUN curl -O https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
