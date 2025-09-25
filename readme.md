@@ -6,7 +6,7 @@
 wp core download --allow-root
 wp config create --dbname=testdb --dbuser=testuser --dbpass=testpassword --dbhost=db --dbprefix=wp_  --allow-root <<PHP
 define( 'WP_DEBUG', true );
-define( 'WP_MEMORY_LIMIT', '128M' );
+define( 'WP_MEMORY_LIMIT', '1000M' );
 define('FS_METHOD', 'direct');
 PHP
 
