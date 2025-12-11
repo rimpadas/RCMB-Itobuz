@@ -63,3 +63,6 @@ sudo chgrp -R rcmb /Volumes/data/shared-projects/rcmb.in/rcmb/wp-content/uploads
 sudo chmod -R g+rwx /Volumes/data/shared-projects/rcmb.in/rcmb/wp-content/uploads
 
 ```
+
+## Permission change for sub-users dir 
+chmod -R g+rwX {path}
