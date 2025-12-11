@@ -32,3 +32,34 @@ wp db create --allow-root
 ## Docker image build and push 
 docker build  .
 docker buildx build --platform linux/amd64,linux/arm64 -t itobuz/wp-twig-pub:php-8.4 --push .
+
+## Symlinks 
+sudo ln -s /Volumes/data/shared-projects/rcmb.in/rcmb/wp-content/uploads /Volumes/data/shared-projects/rcmb.in/rcmb-sujata/wp-content/uploads
+
+
+ln -s /var/www/html/rcmb/wp-content/uploads /var/www/html/rcmb-sujata/wp-content/uploads
+
+
+
+```
+# create group with a new unused GID
+MAX=$(dscl . -list /Groups PrimaryGroupID | awk '{print $2}' | sort -n | tail -1)
+GID=$((MAX+1))
+sudo dscl . -create /Groups/rcmb
+sudo dscl . -create /Groups/rcmb RealName "rcmb group"
+sudo dscl . -create /Groups/rcmb PrimaryGroupID "$GID"
+
+# add users to the group (adjust usernames)
+sudo dscl . -append /Groups/rcmb GroupMembership itobuz kunal sujata
+
+# flush cache and verify
+sudo dscacheutil -flushcache
+dscacheutil -q group -a name rcmb
+
+# change group on uploads (use absolute path)
+sudo chgrp -R rcmb /Volumes/data/shared-projects/rcmb.in/rcmb/wp-content/uploads
+
+# optionally ensure group writable/readable
+sudo chmod -R g+rwx /Volumes/data/shared-projects/rcmb.in/rcmb/wp-content/uploads
+
+```
