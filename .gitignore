@@ -23,6 +23,7 @@ wp-content/*/*
 # Include theme
 !wp-content/themes/astra
 !wp-content/themes/spectra-one
+!wp-content/themes/rcmb
 
 # Include plugins
 #!wp-content/plugins/wp_twig_lazy_blocks
