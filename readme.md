@@ -17,7 +17,7 @@ define( 'WP_MEMORY_LIMIT', '1000M' );
 define('FS_METHOD', 'direct');
 PHP
 
-wp core install  --url="http://localhost:8089" --title="Test WP" --admin_user="prosenjit@itobuz.com" --admin_password="oNeSIONewAtIonkIshlOmEsTeialFo" --admin_email="prosenjit@itobuz.com" --allow-root
+wp core install  --url="http://localhost:8099" --title="Test WP" --admin_user="prosenjit@itobuz.com" --admin_password="oNeSIONewAtIonkIshlOmEsTeialFo" --admin_email="prosenjit@itobuz.com" --allow-root
 
 wp plugin activate astra-addon ultimate-addons-for-gutenberg spectra-pro astra-pro-sites --allow-root
 wp theme activate spectra-one --allow-root 
