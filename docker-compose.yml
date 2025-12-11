@@ -2,7 +2,7 @@ services:
     apache:
         image: itobuz/wp-twig-pub:php-8.4
         ports:
-            - 8089:80
+            - 8091:80
         volumes:
             - "./:/var/www/html"
 
