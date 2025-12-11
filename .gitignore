@@ -27,10 +27,10 @@ wp-content/*/*
 
 # Include plugins
 #!wp-content/plugins/wp_twig_lazy_blocks
-!wp-content/plugins/astra-addon
-!wp-content/plugins/astra-pro-sites
-!wp-content/plugins/spectra-pro
-!wp-content/plugins/ultimate-addons-for-gutenberg
+# !wp-content/plugins/astra-addon
+# !wp-content/plugins/astra-pro-sites
+# !wp-content/plugins/spectra-pro
+# !wp-content/plugins/ultimate-addons-for-gutenberg
 
 
 ## Wocoomerce
