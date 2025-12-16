@@ -1,0 +1,15 @@
+{
+  "name": "rcmb-scss-builder",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simple SCSS build scripts to combine multiple SCSS files into a single minified CSS.",
+  "scripts": {
+    "build:css": "node scripts/build-scss.js",
+    "watch:css": "node scripts/build-scss.js --watch"
+  },
+  "devDependencies": {
+    "chokidar": "^3.5.3",
+    "fast-glob": "^3.2.12",
+    "sass": "^1.76.0"
+  }
+}
