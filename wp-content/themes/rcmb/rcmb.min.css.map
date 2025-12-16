@@ -1,0 +1,1 @@
+{"version":3,"sourceRoot":"","sources":["stdin"],"names":[],"mappings":"AACA,QACI,sBACA,gCAIJ,WACI","file":"rcmb.min.css","sourcesContent":["/* scss/_header.scss */\n.header {\n    background-color: #fff;\n    border-bottom: 1px solid #e5e5e5;\n}\n\n/* scss/_home-page.scss */\n.home-page {\n    text-align: center;\n}\n\n"]}

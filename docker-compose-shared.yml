@@ -1,0 +1,24 @@
+services:
+    apache:
+        image: itobuz/wp-twig-pub:php-8.4
+        ports:
+            - 8099:80
+        volumes:
+            - "./:/var/www/html"
+            - "./rcmb/wp-content/uploads:/var/www/html/rcmb-kunal/wp-content/uploads"
+            - "./rcmb/wp-content/uploads:/var/www/html/rcmb-sujata/wp-content/uploads"
+            - "./rcmb/wp-content/plugins:/var/www/html/rcmb-sujata/wp-content/plugins"
+            - "./rcmb/wp-content/plugins:/var/www/html/rcmb-kunal/wp-content/plugins"
+
+    db:
+        image: mariadb
+        volumes:
+            - ./tmp/db:/var/lib/mysql
+        environment:
+            TZ: "Europe/Rome"
+            MYSQL_ALLOW_EMPTY_PASSWORD: "no"
+            MYSQL_ROOT_PASSWORD: "rootpwd"
+            MYSQL_USER: 'testuser'
+            MYSQL_PASSWORD: 'testpassword'
+            MYSQL_DATABASE: 'testdb'
+
