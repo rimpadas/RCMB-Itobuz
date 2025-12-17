@@ -7,13 +7,11 @@ Updated: 2025-12-11 13:15:34
   width: 55%;
 }
 
-
 @media (max-width: 1024px) {
   .header_subtext p{
     width: 70%;
   }
 }
-
 
 @media (max-width: 767px) {
   .header_subtext p{

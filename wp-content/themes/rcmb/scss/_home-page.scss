@@ -1,3 +1,436 @@
 .home-page {
     text-align: center;
 }
+
+.counterNumbers {
+    .numbers {
+        border-right: 2px solid #4D4D4D;
+
+        &:last-child {
+            border-right: none;
+        }
+    }
+}
+
+.brandLogo {
+    border-top: 1px solid #4D4D4D;
+
+    &:last-child {
+        border-bottom: 1px solid #4D4D4D;
+    }
+
+    .uagb-ifb-image-content {
+        width: 175px;
+        text-align: center;
+        padding-right: 20px;
+    }
+}
+
+.readytoApply p {
+    width: 35%;
+
+    @media (max-width: 1024px) {
+        .readytoApply p {
+            width: 70%;
+        }
+    }
+
+    @media (max-width: 767px) {
+        .readytoApply p {
+            width: 100%;
+        }
+    }
+}
+
+.applyText h4 {
+    width: 40%;
+    margin: 0 auto !important;
+
+    @media (max-width: 1024px) {
+        .applyText {
+            width: 80%;
+        }
+    }
+
+    @media (max-width: 767px) {
+        .applyText {
+            width: 100%;
+        }
+    }
+}
+
+.studentText p {
+    width: 45%;
+    margin: 0 auto !important;
+
+    @media (max-width: 1024px) {
+        .studentText p {
+            width: 70%;
+        }
+    }
+
+    @media (max-width: 767px) {
+        .studentText p {
+            width: 100%;
+        }
+    }
+}
+
+.eventBlock {
+    .uagb-image-ratio-inherit {
+        border-radius: 25px;
+        overflow: hidden;
+    }
+
+    .uagb-post__inner-wrap {
+        transition: all 0.3s ease;
+
+        &:hover {
+            .uagb-post__title {
+                color: #005B96;
+                text-decoration: underline;
+            }
+        }
+    }
+}
+
+.studentTestimonialBlock {
+    article.uagb-post__inner-wrap {
+        text-align: center;
+        overflow: visible;
+        position: relative;
+        padding-top: 105px !important;
+
+        .uagb-post__image {
+            position: absolute;
+            top: -57px;
+            left: 50%;
+            margin-left: -78px !important;
+
+            .uagb-image-ratio-inherit {
+                width: 155px;
+                height: 155px;
+                border-radius: 100px;
+                overflow: hidden;
+                margin: 0 auto;
+                border: 10px solid #fff;
+            }
+        }
+
+        .uagb-post-grid-byline {
+            display: none;
+        }
+
+        .studentDegree {
+            p {
+                margin-bottom: 20px;
+            }
+        }
+    }
+}
+
+.program-list-latest,
+.program-list-by-tags {
+    display: flex;
+    flex-direction: column;
+    gap: 38px;
+    max-width: 1240px;
+    margin: 0 auto;
+
+    .program-item {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 35px;
+        align-items: flex-start;
+
+        &:hover {
+            .program-content {
+                .program-title {
+                    a {
+                        color: #005B96;
+                    }
+                }
+            }
+        }
+
+        .program-thumbnail {
+            img {
+                width: 100%;
+                height: auto;
+                border-radius: 24px;
+                object-fit: cover;
+            }
+        }
+
+        .program-content {
+            display: flex;
+            flex-direction: column;
+
+            // .program-duration {
+            //     font-size: 14px;
+            //     color: #6b7280;
+            //     font-weight: 500;
+            // }
+
+            .program-title {
+                margin-bottom: 20px;
+
+                a {
+                    font-size: 32px;
+                    line-height: 1.2;
+                    font-weight: 500;
+                    color: #000000;
+                    margin: 0;
+                    text-decoration: none;
+                    transition: all 0.3s ease;
+                }
+            }
+
+            .program-tags {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0px 20px;
+                font-size: 16px;
+                color: #000000;
+
+                span {
+                    white-space: nowrap;
+                }
+
+                .highlight {
+                    color: #B71A34;
+                }
+            }
+
+            .program-actions {
+                display: flex;
+                gap: 10px;
+                margin-top: 30px;
+
+                .btn {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 10px;
+                    padding: 10px 24px;
+                    border-radius: 10px;
+                    font-size: 16px;
+                    font-weight: 500;
+                    text-decoration: none;
+                    line-height: 16px;
+                    transition: all 0.3s ease;
+
+                    .arrow {
+                        font-size: 22px;
+                        line-height: 1;
+                        transition: transform 0.3s ease;
+                    }
+                }
+
+                .btn-outline {
+                    border: 1px solid #000000;
+                    color: #000000;
+                    background: transparent;
+
+                    // &:hover {
+                    //     background: #000000;
+                    //     color: #ffffff;
+                    // }
+                }
+
+                .btn-primary {
+                    background: #B71A34; // close to image blue
+                    color: #ffffff;
+                    border: none;
+
+                    &:hover {
+                        background: #B71A34;
+                    }
+                }
+            }
+
+            @media (max-width: 768px) {
+                .program-actions {
+                    flex-direction: column;
+
+                    .btn {
+                        justify-content: center;
+                        width: 100%;
+                    }
+                }
+            }
+
+        }
+    }
+
+    @media (max-width: 1024px) {
+        .program-item {
+            grid-template-columns: 1fr;
+            gap: 30px;
+
+            .program-content {
+                .program-title {
+                    font-size: 28px;
+                }
+            }
+        }
+    }
+}
+
+.outline-btn {
+    a {
+        position: relative;
+        overflow: hidden;
+
+        &:hover {
+            &::before {
+                width: 200%;
+                height: 200%;
+            }
+        }
+
+        &::before {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: #005B96;
+            transition: width 0.45s ease, height 0.45s ease;
+            z-index: -1;
+        }
+    }
+}
+
+.primary-btn {
+    a {
+        position: relative;
+        overflow: hidden;
+
+        &:hover {
+            &::before {
+                width: 200%;
+                height: 200%;
+            }
+        }
+
+        &::before {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: #E9183A;
+            transition: width 0.45s ease, height 0.45s ease;
+            z-index: -1;
+        }
+
+        &::after {
+            content: '';
+            position: absolute;
+            top: 0%;
+            left: 0%;
+            width: 100%;
+            height: 100%;
+            background: #B71A34;
+            transition: all 0.3s ease;
+            z-index: -2;
+        }
+    }
+}
+
+.enquiryForm {
+    margin-top: 0px !important;
+
+    form {
+        .wpforms-field {
+            input {
+                border: none;
+                border-bottom: 1px solid #000000;
+                background: transparent;
+                border-radius: 0;
+            }
+
+            input[type="checkbox"] {
+                border: 1px solid #000000;
+                background: transparent;
+            }
+
+            .wpforms-field-label-inline {
+                font-size: 14px;
+            }
+
+            &.wpforms-field-select {
+                select {
+                    border: none;
+                    border-bottom: 1px solid #000000;
+                    background-color: transparent;
+                    border-radius: 0;
+                }
+            }
+        }
+
+        .wpforms-submit-container {
+            margin-top: 30px !important;
+
+            button {
+                width: 100%;
+                padding: 25px 20px;
+                font-size: 16px;
+                border-radius: 10px;
+                height: auto;
+            }
+        }
+    }
+}
+
+.generalEnquireForm {
+    .wpforms-container {
+        margin-top: 0px !important;
+    }
+
+    form {
+        .wpforms-field {
+            input {
+                border-radius: 10px;
+                border: none;
+                color: #000000;
+
+            }
+
+            textarea {
+                border-radius: 10px;
+                border: none;
+                color: #000000;
+            }
+        }
+
+        .wpforms-submit-container {
+            margin-top: 20px !important;
+
+            button {
+                width: 100%;
+                padding: 25px 20px;
+                font-size: 16px;
+                border-radius: 10px;
+                height: auto;
+            }
+        }
+    }
+}
+
+p {
+    a {
+        color: #000000;
+        text-decoration: none !important;
+
+        &:hover {
+            color: #000000;
+        }
+    }
+}
