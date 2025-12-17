@@ -1,5 +1,5 @@
 {
-  "name": "rcmb-scss-builder",
+  "name": "astra-child-builder",
   "version": "1.0.0",
   "private": true,
   "description": "Simple SCSS build scripts to combine multiple SCSS files into a single minified CSS.",
