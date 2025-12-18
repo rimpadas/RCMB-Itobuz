@@ -69,16 +69,16 @@ function rcmb_program_list_latest_shortcode($atts) {
                     
                     <div class="program-actions">
                       <a href="<?php the_permalink(); ?>" class="btn btn-outline">
-                        Enquire Now 
+                        <span>Enquire Now </span>
                         <span class="arrow">
                           <svg width="15" height="13" viewBox="0 0 15 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M-0.00375011 6L12.2462 6L6.99625 0.75L7.65625 -2.84124e-07L14.1562 6.5L7.65625 13L6.99625 12.25L12.2462 7L-0.00375015 7L-0.00375011 6Z" fill="black"/>
+                            <path d="M-0.00375011 6L12.2462 6L6.99625 0.75L7.65625 -2.84124e-07L14.1562 6.5L7.65625 13L6.99625 12.25L12.2462 7L-0.00375015 7L-0.00375011 6Z" fill="currentColor"/>
                           </svg>
                         </span>
                       </a>
 
                       <a href="<?php the_permalink(); ?>" class="btn btn-primary">
-                        Apply Now 
+                        <span>Apply Now </span>
                         <span class="arrow">
                           <svg width="15" height="13" viewBox="0 0 15 13" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M-0.00375011 6L12.2462 6L6.99625 0.75L7.65625 -2.84124e-07L14.1562 6.5L7.65625 13L6.99625 12.25L12.2462 7L-0.00375015 7L-0.00375011 6Z" fill="white"/>
@@ -183,16 +183,16 @@ function rcmb_program_list_by_tags_shortcode($atts) {
                     
                     <div class="program-actions">
                       <a href="<?php the_permalink(); ?>" class="btn btn-outline">
-                        Enquire Now 
+                        <span>Enquire Now </span>
                         <span class="arrow">
                           <svg width="15" height="13" viewBox="0 0 15 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M-0.00375011 6L12.2462 6L6.99625 0.75L7.65625 -2.84124e-07L14.1562 6.5L7.65625 13L6.99625 12.25L12.2462 7L-0.00375015 7L-0.00375011 6Z" fill="black"/>
+                            <path d="M-0.00375011 6L12.2462 6L6.99625 0.75L7.65625 -2.84124e-07L14.1562 6.5L7.65625 13L6.99625 12.25L12.2462 7L-0.00375015 7L-0.00375011 6Z" fill="currentColor"/>
                           </svg>
                         </span>
                       </a>
 
                       <a href="<?php the_permalink(); ?>" class="btn btn-primary">
-                        Apply Now 
+                        <span>Apply Now </span>
                         <span class="arrow">
                           <svg width="15" height="13" viewBox="0 0 15 13" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M-0.00375011 6L12.2462 6L6.99625 0.75L7.65625 -2.84124e-07L14.1562 6.5L7.65625 13L6.99625 12.25L12.2462 7L-0.00375015 7L-0.00375011 6Z" fill="white"/>
