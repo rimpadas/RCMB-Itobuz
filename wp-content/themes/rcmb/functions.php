@@ -21,6 +21,8 @@ if ( !function_exists( 'child_theme_configurator_css' ) ):
     function child_theme_configurator_css() {
         wp_enqueue_style( 'chld_thm_cfg_separate', trailingslashit( get_stylesheet_directory_uri() ) . 'ctc-style.css', array( 'astra-theme-css' ) );
         wp_enqueue_style( 'rcmb', trailingslashit( get_stylesheet_directory_uri() ) . 'rcmb.min.css', array( 'astra-theme-css' ) );
+        wp_enqueue_script( 'rcmb-lightbox-script', trailingslashit( get_stylesheet_directory_uri() ) . 'scripts/lightbox/js/lightbox.min.js', array( 'jquery' ) );
+        wp_enqueue_script( 'rcmb-main-script', trailingslashit( get_stylesheet_directory_uri() ) . 'scripts/main.js', array( 'jquery' ) );
     }
 endif;
 add_action( 'wp_enqueue_scripts', 'child_theme_configurator_css', 10 );
