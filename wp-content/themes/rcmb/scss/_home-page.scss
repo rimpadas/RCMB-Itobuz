@@ -562,9 +562,14 @@
             input[type="checkbox"] {
                 border: 1px solid #000000;
                 background: transparent;
+                border-radius: 3px;
 
                 &::focus {
                     outline: none !important;
+                }
+
+                &.wpforms-error {
+                    border: 1px solid #B71A34 !important;
                 }
             }
 
