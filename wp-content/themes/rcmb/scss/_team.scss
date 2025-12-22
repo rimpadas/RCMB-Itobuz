@@ -1,0 +1,12 @@
+.teamHoverImage {
+  .wp-block-uagb-image__figure {
+    border-radius: 10px;
+    overflow: hidden;
+  }
+}
+
+.positionTag {
+  @media (max-width: 1024px) {
+    display: block !important;
+  }
+}
