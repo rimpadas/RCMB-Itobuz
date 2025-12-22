@@ -573,6 +573,35 @@
                 }
             }
 
+            textarea {
+                border: none;
+                border-bottom: 1px solid #000000;
+                background: transparent;
+                border-radius: 0;
+
+                &.wpforms-error {
+                    border: none;
+                    border-bottom: 1px solid #B71A34 !important;
+
+                    &:hover {
+                        border: none;
+                        box-shadow: none;
+                    }
+
+                    &::focus {
+                        border: none;
+                        box-shadow: none;
+                    }
+
+                }
+
+                &::focus {
+                    outline: none !important;
+                    border: none;
+                    border-bottom: 1px solid #000000 !important;
+                }
+            }
+
             .wpforms-field-label-inline {
                 font-size: 14px;
             }
