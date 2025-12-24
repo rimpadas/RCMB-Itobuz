@@ -726,11 +726,15 @@ p {
     }
 
     a {
+
         img {
-            transition: all 0.3s ease-in-out;
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+            opacity 0.35s ease;
+            transform: scale(1);
 
             &:hover {
-                opacity: 0.6;
+                transform: scale(1.15);
+                opacity: 0.8;
             }
         }
     }
