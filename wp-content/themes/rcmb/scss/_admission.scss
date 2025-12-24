@@ -1,0 +1,117 @@
+/* ===============================
+   Admission List
+================================ */
+.admissionListItem {
+  li {
+    margin-bottom: 20px;
+  }
+}
+
+/* ===============================
+   Admission Accordion
+================================ */
+.admissionAccordion {
+
+  .wp-block-accordion-heading__toggle {
+    font-weight: 400;
+    font-size: 20px;
+    border: none;
+    padding-left: 20px;
+  }
+
+  .wp-block-accordion-heading__toggle-icon {
+    font-weight: 400;
+    transition: transform 0.3s ease;
+  }
+
+  .wp-block-accordion-item {
+    padding-left: 20px;
+    padding-bottom: 10px;
+  }
+
+  .wp-block-accordion-item.is-open {
+    background-color: #F9F9F9;
+    padding: 20px;
+  }
+
+  .wp-block-accordion-panel {
+    padding: 10px 20px;
+    font-size: 15px;
+    background-color: #F9F9F9;
+  }
+}
+
+/* ===============================
+   Admission Score Grid
+================================ */
+.admission-score-grid {
+  width: 100%;
+  margin: 0 auto;
+
+  .wp-block-columns {
+    gap: 15px;
+    margin-bottom: 15px;
+  }
+
+  .wp-block-uagb-counter__number {
+    font-size: 40px;
+
+    @media (min-width: 1024px) {
+      font-size: 48px;
+    }
+  }
+
+  .wp-block-uagb-counter {
+    background: #F5FBFF;
+    border-radius: 10px;
+    padding: 40px 0;
+    text-align: center;
+    max-height: 178px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: background-color 0.35s ease,
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+
+    @media (min-width: 1400px) {
+      width: 245px;
+    }
+
+    &:hover {
+      background-color: #005B96;
+
+      .wp-block-uagb-counter__number,
+      .wp-block-uagb-counter__title,
+      .uagb-counter-block-suffix {
+        color: #ffffff;
+      }
+    }
+  }
+
+  .wp-block-uagb-counter__number,
+  .uagb-counter-block-suffix {
+    font-weight: 400;
+  }
+
+  .wp-block-uagb-counter__title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #2b2e3a;
+  }
+}
+
+/* ===============================
+   Admission Loan Section
+================================ */
+.admissionLoanSectionP {
+  @media (min-width: 1024px) {
+  margin-top: 20px;
+  }
+}
+
+.admissionLoanSectionParagraph {
+  @media (min-width: 1024px) {
+  padding-bottom: 15px;
+  }
+}
