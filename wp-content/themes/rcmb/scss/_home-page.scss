@@ -90,8 +90,10 @@
 
 .applyText {
     h4 {
-        width: 40%;
+        width: 43%;
         margin: 0 auto !important;
+        font-size: 24px;
+        font-weight: 500;
 
         @media (max-width: 1024px) {
             width: 60%;
@@ -130,6 +132,10 @@
 
     .uagb-post__inner-wrap {
         transition: all 0.3s ease;
+
+        .uagb-post__title a {
+                letter-spacing: 0.10px !important;
+            }
 
         &:hover {
             .uagb-post__title {
