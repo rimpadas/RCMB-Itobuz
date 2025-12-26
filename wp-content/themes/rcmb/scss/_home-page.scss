@@ -135,6 +135,7 @@
 
         .uagb-post__title a {
                 letter-spacing: 0.10px !important;
+                font-weight: 500;
             }
 
         &:hover {
@@ -767,4 +768,24 @@ p {
             }
         }
     }
+}
+
+/* Home slider child cards */
+.home-child-slider {
+  background-color: #F9F9F9;
+  padding: 15px 10px;
+  border-radius: 8px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Optional: center image nicely */
+.home-child-slider .wp-block-uagb-image__figure {
+  margin: 0;
+}
+
+.home-info-box .uagb-ifb-title {
+  font-weight: 500;
 }
