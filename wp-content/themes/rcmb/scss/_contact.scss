@@ -1,0 +1,28 @@
+.contact-details .wp-block-uagb-advanced-heading h6 {
+  font-weight: 400;
+  font-size: 18px;
+}
+
+@media (min-width: 1024px) {
+  .contact-details .wp-block-uagb-advanced-heading h6 {
+    font-size: 20px;
+  }
+}
+
+.location-map-btn .uagb-button__icon svg {
+  display: none;
+}
+
+.location-map-btn .uagb-button__icon::after {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background: url("./images/map.svg") no-repeat center / contain;
+  transition: background-image 0.3s ease, transform 0.3s ease;
+}
+
+/* Hover icon swap */
+.location-map-btn a:hover .uagb-button__icon::after {
+  background-image: url("./images/map-1.svg");
+}
