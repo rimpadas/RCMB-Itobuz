@@ -29,9 +29,6 @@ cd /home/u654643334/domains/rcmb.wordpress-studio.io/public_html
   wp db import db.sql 
   rm -rf db.sql 
 
-  wp option update home "http://rcmb.wordpress-studio.io"
-  wp option update siteurl "http://rcmb.wordpress-studio.io"
-
   wp search-replace http://localhost:8099 https://rcmb.wordpress-studio.io
   wp search-replace http://192.168.68.140:8099/rcmb-kunal https://rcmb.wordpress-studio.io
   wp search-replace http://192.168.68.140:8099/rcmb-rimpa https://rcmb.wordpress-studio.io
