@@ -30,7 +30,6 @@ if ( !function_exists( 'child_theme_configurator' ) ):
         );
         wp_enqueue_script( 'rcmb-lightbox-script', trailingslashit( get_stylesheet_directory_uri() ) . 'scripts/lightbox/js/lightbox.min.js', array( 'jquery' ) );
         wp_enqueue_script( 'rcmb-main-script', trailingslashit( get_stylesheet_directory_uri() ) . 'scripts/main.js', array( 'jquery' ) );
-         // Enqueue Swiper JS from cdnjs
         wp_enqueue_script( 
             'uagb-swiper-js', 
             'https://cdnjs.cloudflare.com/ajax/libs/Swiper/8.4.5/swiper-bundle.min.js',
@@ -40,6 +39,6 @@ if ( !function_exists( 'child_theme_configurator' ) ):
         );
     }
 endif;
-add_action( 'wp_enqueue_scripts', 'child_theme_configurator_css', 10 );
+add_action( 'wp_enqueue_scripts', 'child_theme_configurator', 10 );
 
 
