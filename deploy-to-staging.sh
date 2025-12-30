@@ -306,3 +306,5 @@ fi
 
 # Run main deployment
 main
+
+curl -X POST "https://api.cloudflare.com/client/v4/zones/714c4ae5991acdf9d8c4a501b64f6056/purge_cache" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" --data '{"purge_everything":true}'
