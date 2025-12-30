@@ -20,8 +20,34 @@ NC='\033[0m' # No Color
 # CONFIGURATION
 # ================================================================
 
-# Local project path - can be passed as parameter or use default
-LOCAL_PROJECT_PATH="${1:-/Volumes/data/shared-projects/rcmb.in/rcmb}"
+# Default local project path
+DEFAULT_LOCAL_PATH="/Volumes/data/shared-projects/rcmb.in/rcmb"
+
+# Local project path - can be passed as parameter or prompt user
+if [ -z "$1" ]; then
+    echo -e "${BLUE}Default local path: ${GREEN}$DEFAULT_LOCAL_PATH${NC}"
+    read -p "Do you want to use this path? (y/n): " -n 1 -r
+    echo
+    
+    if [[ $REPLY =~ ^[Yy]$ ]]; then
+        LOCAL_PROJECT_PATH="$DEFAULT_LOCAL_PATH"
+    else
+        echo -e "${BLUE}Please enter your local WordPress project path:${NC}"
+        read -p "Local Path: " LOCAL_PROJECT_PATH
+        
+        # Trim whitespace
+        LOCAL_PROJECT_PATH=$(echo "$LOCAL_PROJECT_PATH" | xargs)
+        
+        # Check if path was provided
+        if [ -z "$LOCAL_PROJECT_PATH" ]; then
+            print_error "No path provided. Using default path."
+            LOCAL_PROJECT_PATH="$DEFAULT_LOCAL_PATH"
+        fi
+    fi
+else
+    LOCAL_PROJECT_PATH="$1"
+fi
+
 LOCAL_PARENT_DIR="$(dirname "$LOCAL_PROJECT_PATH")"
 
 # Remote configuration
@@ -267,12 +293,13 @@ if [[ "$1" == "-h" ]] || [[ "$1" == "--help" ]]; then
     echo "Usage: $0 [local_project_path]"
     echo ""
     echo "Arguments:"
-    echo "  local_project_path    Path to your local WordPress project"
+    echo "  local_project_path    Path to your local WordPress project (optional)"
     echo "                        Default: /Volumes/data/shared-projects/rcmb.in/rcmb"
+    echo "                        If not provided, you will be prompted"
     echo ""
     echo "Examples:"
-    echo "  $0"
-    echo "  $0 /path/to/your/wordpress/project"
+    echo "  $0                                      # Prompts for path or uses default"
+    echo "  $0 /path/to/your/wordpress/project    # Uses specified custom path"
     echo ""
     exit 0
 fi
