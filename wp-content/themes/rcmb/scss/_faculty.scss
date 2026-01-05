@@ -33,6 +33,10 @@
     position: relative;
     margin-top: 10px;
 
+    h6 {
+      font-size: 14px;
+    }
+
     &:before {
       content: '';
       background: url(../../uploads/2025/12/dice.svg) no-repeat 0 0;
