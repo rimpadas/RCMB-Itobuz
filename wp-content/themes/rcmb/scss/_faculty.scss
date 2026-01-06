@@ -1,0 +1,120 @@
+.facultyTeamMember {
+  .boxWrapper {
+    @media (max-width: 768px) {
+      display: inline-block;
+
+      .boxStyle {
+        display: inline-block;
+        margin-bottom: 10px;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .boxStyle {
+        width: auto;
+      }
+    }
+
+    .boxStyle {
+      padding: 6px 12px;
+      border: 1px solid #D5D5D5;
+      line-height: 1;
+      display: inline-block;
+
+      p {
+        font-size: 14px;
+        letter-spacing: -0.5px;
+      }
+    }
+  }
+
+  .labelStyle {
+    padding-left: 15px;
+    position: relative;
+    margin-top: 10px;
+
+    h6 {
+      font-size: 14px;
+    }
+
+    &:before {
+      content: '';
+      background: url(../../uploads/2025/12/dice.svg) no-repeat 0 0;
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 9px;
+      height: 9px;
+      margin-top: -4px;
+    }
+  }
+
+  .positionTag {
+    margin-top: 8px !important;
+
+    @media (max-width: 767px) {
+      margin-top: 0px !important;
+    }
+  }
+
+  .descText {
+    p {
+      line-height: 1.2 !important;
+    }
+  }
+
+  .specialText {
+    p {
+      line-height: 1.2;
+    }
+  }
+
+}
+
+.searchWrapper {
+  justify-content: flex-end;
+  display: flex;
+
+  form.wp-block-search {
+    outline: none;
+    width: 70%;
+    align-items: flex-end;
+
+    @media (max-width: 779px) {
+      width: 100%;
+    }
+
+    .wp-block-search__inside-wrapper {
+      width: 50%;
+      outline: none;
+      padding: 0;
+      position: relative;
+      height: 38px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #F9F9F9;
+      border: none;
+
+      input {
+        height: auto;
+        border: none;
+        padding-right: 44px;
+        color: #4D4D4D;
+        background: #F9F9F9 !important;
+      }
+
+      button {
+        position: absolute;
+        right: 0;
+        padding: 0 10px !important;
+        background: transparent !important;
+        height: 36px;
+        box-shadow: none !important;
+
+        .search-icon {
+          fill: #4D4D4D;
+        }
+      }
+    }
+  }
+}
