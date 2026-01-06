@@ -16,6 +16,20 @@
         }
 
     }
+
+    .numbers.wp-block-column .wp-block-uagb-counter {
+        @media (max-width: 830px) {
+            padding-left: 30px !important;
+        }
+
+        @media (max-width: 768px) {
+            padding-left: 60px !important;
+        }
+
+        @media (max-width: 767px) {
+            padding-left: 0px !important;
+        }
+    }
 }
 
 .headerBanner {
