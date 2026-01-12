@@ -3,7 +3,8 @@ const swiper = new Swiper('.rcmb-swiper-slider', {
   
   loop: true,
   autoplay: true,
-  slidesPerView: 2,
+  slidesPerView: 5,
+  spaceBetween: 20,
   direction: 'horizontal',
 
   
