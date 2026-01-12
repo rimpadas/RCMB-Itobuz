@@ -49,6 +49,11 @@ function rcmb_program_list_latest_shortcode($atts) {
                 <?php endif; ?>
                 
                 <div class="program-content">
+                    <?php if (get_field('programs_duration')) : ?>
+                        <div class="program-duration">
+                            <span>Duration - <?php echo esc_html(get_field('programs_duration')); ?></span>
+                        </div>
+                    <?php endif; ?>
                     <h3 class="program-title">
                         <a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
                     </h3>
