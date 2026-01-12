@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/zsh
 
 # ================================================================
 # Local to Staging Deployment Script for WordPress
@@ -8,6 +8,12 @@
 # ================================================================
 
 set -e  # Exit on error
+
+# Source zsh configuration for Docker PATH
+if [ -f "$HOME/.zshrc" ]; then
+    source "$HOME/.zshrc"
+fi
+
 
 # Color codes for output
 RED='\033[0;31m'
@@ -26,14 +32,16 @@ DEFAULT_LOCAL_PATH="/Volumes/data/shared-projects/rcmb.in/rcmb"
 # Local project path - can be passed as parameter or prompt user
 if [ -z "$1" ]; then
     echo -e "${BLUE}Default local path: ${GREEN}$DEFAULT_LOCAL_PATH${NC}"
-    read -p "Do you want to use this path? (y/n): " -n 1 -r
+    echo -n "Do you want to use this path? (y/n): "
+    read -r REPLY
     echo
     
     if [[ $REPLY =~ ^[Yy]$ ]]; then
         LOCAL_PROJECT_PATH="$DEFAULT_LOCAL_PATH"
     else
         echo -e "${BLUE}Please enter your local WordPress project path:${NC}"
-        read -p "Local Path: " LOCAL_PROJECT_PATH
+        echo -n "Local Path: "
+        read -r LOCAL_PROJECT_PATH
         
         # Trim whitespace
         LOCAL_PROJECT_PATH=$(echo "$LOCAL_PROJECT_PATH" | xargs)
@@ -105,7 +113,8 @@ command_exists() {
 
 # Confirm action with user
 confirm() {
-    read -p "$1 (y/n): " -n 1 -r
+    echo -n "$1 (y/n): "
+    read -r REPLY
     echo
     [[ $REPLY =~ ^[Yy]$ ]]
 }
