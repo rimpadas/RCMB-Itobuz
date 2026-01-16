@@ -723,6 +723,12 @@ p {
 }
 
 .hoverImage {
+    &.small {
+        .wp-block-uagb-image__figure {
+            border-radius: 13px;
+            overflow: hidden;
+        }
+    }
     .wp-block-uagb-image__figure {
         border-radius: 25px;
         overflow: hidden;
@@ -805,4 +811,41 @@ p {
 .program-duration {
     font-size: 12px;
     color: #727272;
+}
+
+.swiperSlider {
+    .uagb-ifb-image-content {
+        img {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+        }
+    }
+}
+
+.listStyle {
+    list-style-type: disc;
+    padding-left: 20px;
+    margin-bottom: 20px;
+
+    li {
+        margin-bottom: 23px;
+    }
+
+    &.inlineList {
+        display: flex;
+        @media (max-width: 1100px) {
+            display: block;
+        }
+        li {
+            margin-bottom: 23px;
+            flex: 1;
+        }
+    }
+}
+
+.listGroup {
+    @media (max-width: 840px) {
+        display: block;
+    }
 }
