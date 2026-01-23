@@ -1,0 +1,34 @@
+.mentorSection {
+    .text-section {
+        display: flex;
+    }
+
+    .wp-block-uagb-image__figure {
+        border-radius: 25px;
+        overflow: hidden;
+        width: 100%;
+        height: 100%;
+
+        img {
+            width: 100% !important;
+            object-fit: cover;
+            height: 100% !important;
+        }
+    }
+}
+
+.life-slider {
+    .swiper-slide {
+        overflow: hidden;
+        border-radius: 20px;
+        @media(max-width: 768px) {
+            border-radius: 10px;
+        }
+
+        img {
+            width: 100% !important;
+            object-fit: cover;
+            height: 100% !important;
+        }
+    }
+}
