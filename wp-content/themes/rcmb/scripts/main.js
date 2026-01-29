@@ -28,6 +28,14 @@ jQuery(document).ready(function ($) {
 
       if (!$searchInput.length) return;
 
+       // Stop WordPress search redirect
+    const $form = $searchInput.closest('form');
+    if ($form.length) {
+      $form.on('submit', function (e) {
+        e.preventDefault();
+      });
+    }
+
       $searchInput.on('input', function () {
         const value = $(this).val().toLowerCase().trim();
         let matchCount = 0;
