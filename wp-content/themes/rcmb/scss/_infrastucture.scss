@@ -8,6 +8,7 @@
 
 .infrastructureImg img {
   width: 100% !important;
+  object-fit: cover;
 }
 
 .infrastructureGridImage img {
@@ -35,5 +36,21 @@
   @media (min-width: 1200px) {
     font-size: 48px;
   }
+}
+
+.infrastructureSlider {
+    .swiper-slide {
+        overflow: hidden;
+        border-radius: 20px;
+        @media(max-width: 768px) {
+            border-radius: 10px;
+        }
+
+        img {
+            width: 100% !important;
+            object-fit: cover;
+            height: 100% !important;
+        }
+    }
 }
 
