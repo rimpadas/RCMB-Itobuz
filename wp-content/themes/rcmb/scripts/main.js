@@ -13,3 +13,16 @@ jQuery(document).ready(function($) {
         })
     }
 });
+
+// faq section
+
+jQuery(document).ready(function ($) {
+  $('.faq-search').on('keyup', function () {
+    let value = $(this).val().toLowerCase();
+
+    $('.wp-block-accordion').each(function () {
+      let question = $(this).find('.wp-block-accordion-item').text().toLowerCase();
+      $(this).toggle(question.indexOf(value) !== -1);
+    });
+  });
+});

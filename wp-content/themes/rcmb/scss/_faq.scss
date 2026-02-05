@@ -1,0 +1,156 @@
+.faq-accordion-wrapper {
+  .faqSearchWrapper {
+    padding: 0 10px;
+    form.wp-block-search {
+      outline: none;
+      width: 672px;
+      align-items: flex-end;
+
+      @media (max-width: 779px) {
+        width: 100%;
+      }
+
+      .wp-block-search__inside-wrapper {
+        width: 50%;
+        outline: none;
+        padding: 0;
+        position: relative;
+        height: 50px;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #fff;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+
+        input {
+          height: auto;
+          border: none;
+          padding-left: 48px;
+          color: rgba(10, 10, 10, 0.5);
+          font-size: 16px;
+        }
+
+        button {
+          position: absolute;
+          left: 0;
+          padding: 0 10px !important;
+          background: transparent !important;
+          height: 50px;
+          box-shadow: none !important;
+
+          .search-icon {
+            fill: #717182;
+          }
+        }
+      }
+    }
+  }
+
+  .faq-section-tabs {
+    max-width: 762px;
+
+    ul {
+      .uagb-tab {
+        margin: 0;
+        padding: 0;
+        margin-right: 8px !important;
+        border: 0 !important;
+
+        .uagb-tabs-list {
+          color: #0A0A0A;
+          background-color: #fff;
+          font-size: 16px;
+          line-height: 24px;
+          font-weight: 500;
+          padding: 9px 23px !important;
+          border: 1px solid rgba(0, 0, 0, 0.1);
+          border-radius: 15px;
+        }
+      }
+
+      .uagb-tab.uagb-tabs__active {
+        a {
+          outline: none;
+          border: none;
+          color: #fff !important;
+          background-color: #005B96;
+          box-shadow:
+            0px 2px 4px 1px #0000001A,
+            0px 4px 6px 2px #0000001A;
+        }
+      }
+    }
+
+    .uagb-tabs__body-wrap {
+      margin-top: 40px;
+      padding: 0;
+      border-width: 0;
+      @media (max-width: 1024px) {
+        margin-top: 0;
+      }
+    }
+
+    .uagb-tabs__wrap .uagb-tabs__body-container {
+      padding: 0;
+    }
+  }
+
+  .wp-block-accordion {
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    margin-bottom: 12px;
+    border-radius: 10px;
+    padding: 15px 24px;
+
+    .wp-block-accordion-panel {
+      margin-block-start: 15px;
+
+      p {
+        font-size: 15px;
+        color: #0A0A0A;
+        font-weight: 400;
+      }
+    }
+
+    .wp-block-accordion-heading__toggle {
+      padding: 0;
+      margin: 0;
+      box-shadow: none;
+    }
+
+    .wp-block-accordion-heading__toggle::after {
+      content: '';
+      position: absolute;
+      background-image: url("./images/down-arrow.svg");
+      background-position: center;
+      background-repeat: no-repeat;
+      height: 6px;
+      width: 11px;
+      right: 40px;
+      transition: transform 0.5s ease-in-out;
+       @media (max-width: 767px) {
+        right: 30px;
+      }
+    }
+
+    .wp-block-accordion-item.is-open .wp-block-accordion-heading__toggle::after {
+      transform: rotate(180deg);
+    }
+  }
+
+  .wp-block-accordion-heading__toggle-icon {
+    display: none !important;
+  }
+
+  .wp-block-accordion-heading__toggle-title {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+    color: #0A0A0A;
+    border: none !important;
+    text-decoration: none !important;
+    box-shadow: none !important;
+
+    &:hover {
+      text-decoration: none !important;
+    }
+  }
+}
