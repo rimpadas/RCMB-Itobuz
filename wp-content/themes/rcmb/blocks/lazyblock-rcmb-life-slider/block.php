@@ -1,6 +1,6 @@
 <!-- Slider main container -->
 <div class="swiper rcmb-life-swiper-slider"
-     data-slides="<?php echo esc_attr( $attributes['slides_per_view'] ); ?>"
+     data-slides="<?php echo esc_attr( $attributes['slides_per_view'] ?? '5.5' ); ?>"
      data-slides-tablet="<?php echo esc_attr( $attributes['slides_tablet'] ?? '3.5' ); ?>"
      data-slides-mobile="<?php echo esc_attr( $attributes['slides_mobile'] ?? '2.5' ); ?>"
 
