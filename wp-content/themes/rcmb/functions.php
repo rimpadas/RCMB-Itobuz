@@ -41,4 +41,13 @@ if ( !function_exists( 'child_theme_configurator' ) ):
 endif;
 add_action( 'wp_enqueue_scripts', 'child_theme_configurator', 10 );
 
-
+//font-family: 'Inter', sans-serif;
+function astra_child_enqueue_fonts() {
+  wp_enqueue_style(
+    'inter-fonts',
+    get_stylesheet_directory_uri() . '/assets/css/fonts.css',
+    array(),
+    '1.0'
+  );
+}
+add_action('wp_enqueue_scripts', 'astra_child_enqueue_fonts');

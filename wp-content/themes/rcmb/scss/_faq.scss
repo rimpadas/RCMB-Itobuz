@@ -1,6 +1,7 @@
 .faq-accordion-wrapper {
   .faqSearchWrapper {
     padding: 0 10px;
+
     form.wp-block-search {
       outline: none;
       width: 672px;
@@ -27,6 +28,7 @@
           padding-left: 48px;
           color: rgba(10, 10, 10, 0.5);
           font-size: 16px;
+          font-family: "Inter", sans-serif;
         }
 
         button {
@@ -64,6 +66,7 @@
           padding: 9px 23px !important;
           border: 1px solid rgba(0, 0, 0, 0.1);
           border-radius: 15px;
+          font-family: "Inter", sans-serif;
         }
       }
 
@@ -84,6 +87,7 @@
       margin-top: 40px;
       padding: 0;
       border-width: 0;
+
       @media (max-width: 1024px) {
         margin-top: 0;
       }
@@ -94,7 +98,7 @@
     }
   }
 
-  .wp-block-accordion {
+  .wp-block-accordion-item {
     border: 1px solid rgba(0, 0, 0, 0.1);
     margin-bottom: 12px;
     border-radius: 10px;
@@ -126,7 +130,8 @@
       width: 11px;
       right: 40px;
       transition: transform 0.5s ease-in-out;
-       @media (max-width: 767px) {
+
+      @media (max-width: 767px) {
         right: 30px;
       }
     }
@@ -148,9 +153,14 @@
     border: none !important;
     text-decoration: none !important;
     box-shadow: none !important;
+    font-family: "Inter", sans-serif;
 
     &:hover {
       text-decoration: none !important;
     }
   }
+}
+
+.faq-no-data {
+  display: none;
 }
