@@ -11,6 +11,7 @@ if (!defined('ABSPATH')) exit;
 function rcmb_events_listing_shortcode() {
     ob_start();
 
+    $paged = max(1, get_query_var('paged'));
     $search = isset($_GET['event_search']) ? sanitize_text_field($_GET['event_search']) : '';
 
     ?>
@@ -24,16 +25,14 @@ function rcmb_events_listing_shortcode() {
                 Discover upcoming conferences, workshops, and cultural activities
             </p>
             </div>
-            <form method="get" class="rcmb-event-search archive-search">
-                <input type="text" name="event_search" 
-                placeholder="Search news articles..." 
-                autocomplete="off"
-                value="<?php echo esc_attr($search); ?>">
+            <form class="rcmb-event-search archive-search" onsubmit="return false;">
+                <input type="text" 
+                    id="event_live_search"
+                    placeholder="Search events..."
+                    autocomplete="off">
             </form>
         </div>
-
-        <!-- Search Form -->
-        <div class="blog-content-box event-section">
+        <div class="blog-content-box event-section" id="rcmb-events-container">
 
         <?php
         // Featured Event Query
@@ -61,7 +60,7 @@ function rcmb_events_listing_shortcode() {
                 $location_url = get_field('location_url');
                 ?>
 
-                <div class="featured-event">
+                <div class="featured-event" id="rcmb-featured-wrapper">
                     <div class="featured-image-section">
                         <?php the_post_thumbnail('large'); ?>
                     </div>
@@ -102,17 +101,25 @@ function rcmb_events_listing_shortcode() {
 
 
         <!-- Other Events -->
+         <div id="rcmb-events-results">
         <div class="events-grid">
 
         <?php
         $args = array(
-            'post_type' => 'event',
-            'posts_per_page' => -1,
-            'meta_query' => array(
+            'post_type'      => 'event',
+            'posts_per_page' => 2,
+            'post_status'    => 'publish',
+            'paged'          => $paged,
+            'meta_query'     => array(
+                'relation' => 'OR',
                 array(
-                    'key' => 'featured',
-                    'compare' => '!=',
-                    'value' => 1,
+                    'key'     => 'featured',
+                    'compare' => 'NOT EXISTS',
+                ),
+                array(
+                    'key'     => 'featured',
+                    'value'   => '0',
+                    'compare' => '=',
                 ),
             ),
         );
@@ -139,7 +146,15 @@ function rcmb_events_listing_shortcode() {
                         <?php the_post_thumbnail('medium'); ?>
                     </div>
 
-                    <div class="event-info">
+                   <div class="event-info">
+                    <div class="caterory-wrap">
+                     <!-- Date -->
+                        <?php if($event_date): ?>
+                            <p class="event-date">
+                                <?php echo esc_html($event_date); ?>
+                            </p>
+                        <?php endif; ?>
+                        <span class="box"></span>
 
                         <!-- Category -->
                         <?php if ($terms && !is_wp_error($terms)) : ?>
@@ -151,18 +166,13 @@ function rcmb_events_listing_shortcode() {
                                 <?php endforeach; ?>
                             </div>
                         <?php endif; ?>
+                    </div>
 
-                        <!-- Date -->
-                        <?php if($event_date): ?>
-                            <p class="event-date">
-                                <?php echo esc_html($event_date); ?>
-                            </p>
-                        <?php endif; ?>
 
                         <h3 class="card-title">
                             <a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
                         </h3>
-                        <p class="card-excerpt">
+                        <p class="event-excerpt">
                             <?php echo wp_trim_words(get_the_excerpt(), 18); ?>
                         </p>
                         <!-- Time -->
@@ -190,7 +200,7 @@ function rcmb_events_listing_shortcode() {
 
                 <?php
             endwhile;
-            wp_reset_postdata();
+            wp_reset_postdata();    
         else:
             echo '<div class="blog-no-results">
                     <h3>No events found!</h3>
@@ -198,7 +208,31 @@ function rcmb_events_listing_shortcode() {
         endif;
         ?>
 
+        <?php
+            $paged = max(1, get_query_var('paged'), get_query_var('page'));
+
+            if ( $query->max_num_pages > 1 ) : ?>
+                
+                <div class="rcmb-pagination blog-pagination">
+                    <?php
+                    echo paginate_links(array(
+                        'base'      => add_query_arg('paged','%#%'),
+                        'format'    => '',
+                        'current'   => $paged,
+                        'total'     => $query->max_num_pages,
+                        'prev_next' => true,
+                        'prev_text' => '« Previous',
+                        'next_text' => 'Next »',
+                    ));
+                    ?>
+                </div>
+
+            <?php endif; ?>
+
+
         </div>
+        </div>
+
 </div>
     </div>
 

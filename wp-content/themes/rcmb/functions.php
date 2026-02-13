@@ -5,8 +5,9 @@ if ( !defined( 'ABSPATH' ) ) exit;
 // Include shortcodes
 require_once get_stylesheet_directory() . '/shortcodes/program-shortcode.php';
 require_once get_stylesheet_directory() . '/shortcodes/blog-list-shortcode.php';
-require_once get_stylesheet_directory() . '/shortcodes/upcoming-event.php';
 require_once get_stylesheet_directory() . '/shortcodes/ajax-handler-blog.php';
+require_once get_stylesheet_directory() . '/shortcodes/upcoming-event.php';
+require_once get_stylesheet_directory() . '/shortcodes/ajax-handler-event.php';
 
 // BEGIN ENQUEUE PARENT ACTION
 // AUTO GENERATED - Do not modify or remove comment markers above or below:
@@ -34,7 +35,6 @@ if ( !function_exists( 'child_theme_configurator' ) ):
         wp_enqueue_script( 'rcmb-lightbox-script', trailingslashit( get_stylesheet_directory_uri() ) . 'scripts/lightbox/js/lightbox.min.js', array( 'jquery' ) );
         wp_enqueue_script( 'rcmb-main-script', trailingslashit( get_stylesheet_directory_uri() ) . 'scripts/main.js', array( 'jquery' ) );
         wp_enqueue_script( 'rcmb-search-script', trailingslashit( get_stylesheet_directory_uri() ) . 'js/live-search.js', array( 'jquery' ) );
-        wp_enqueue_script( 'rcmb-blog-ajax-script', trailingslashit( get_stylesheet_directory_uri() ) . 'scripts/blog-ajax.js', array( 'jquery' ) );
         wp_enqueue_script( 
             'uagb-swiper-js', 
             'https://cdnjs.cloudflare.com/ajax/libs/Swiper/8.4.5/swiper-bundle.min.js',
@@ -56,3 +56,12 @@ function astra_child_enqueue_fonts() {
   );
 }
 add_action('wp_enqueue_scripts', 'astra_child_enqueue_fonts');
+
+//event filter
+wp_enqueue_script('rcmb-ajax-js', get_stylesheet_directory_uri().'/js/rcmb-ajax.js', array('jquery'), null, true);
+
+wp_localize_script('rcmb-ajax-js', 'rcmb_ajax_obj', array(
+    'ajax_url' => admin_url('admin-ajax.php')
+));
+
+
