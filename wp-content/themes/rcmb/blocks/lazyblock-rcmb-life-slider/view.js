@@ -12,14 +12,7 @@ jQuery(document).ready(function ($) {
       loop: true,
       direction: 'horizontal',
       slidesPerGroup: 1,
-      speed: 1000, 
-
-      autoplay: {
-        delay: 300,
-        disableOnInteraction: false,
-        reverseDirection: true,
-        pauseOnMouseEnter: true
-      },
+      autoplay: true,
 
       rtl: isRTL,
       watchOverflow: true,

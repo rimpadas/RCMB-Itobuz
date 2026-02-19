@@ -730,7 +730,6 @@ p {
 }
 
 .hoverImage {
-    height: 100%;
     &.small {
         .wp-block-uagb-image__figure {
             border-radius: 13px;
@@ -749,7 +748,9 @@ p {
         }
     }
 }
-
+.imageBox .hoverImage {
+ height: 100%;
+}
 .campusLifeSection {
     .wp-block-uagb-image__figure {
 

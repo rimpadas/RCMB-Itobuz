@@ -1,8 +1,8 @@
 <!-- Slider main container -->
 <div class="swiper rcmb-life-swiper-slider"
-     data-slides="<?php echo esc_attr( $attributes['slides_per_view'] ?? '5.5' ); ?>"
-     data-slides-tablet="<?php echo esc_attr( $attributes['slides_tablet'] ?? '3.5' ); ?>"
-     data-slides-mobile="<?php echo esc_attr( $attributes['slides_mobile'] ?? '2.5' ); ?>"
+     data-slides="<?php echo esc_attr( $attributes['slides_per_view'] ?? '5.4' ); ?>"
+     data-slides-tablet="<?php echo esc_attr( $attributes['slides_tablet'] ?? '3.4' ); ?>"
+     data-slides-mobile="<?php echo esc_attr( $attributes['slides_mobile'] ?? '2.4' ); ?>"
 
      <?php if ( ! empty( $attributes['scroll_direction'] ) && $attributes['scroll_direction'] === 'rtl' ) : ?>
        dir="rtl"
