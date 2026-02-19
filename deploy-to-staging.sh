@@ -169,6 +169,7 @@ sync_wp_content() {
     rsync -avzh --progress \
         --exclude '/wp-content/updraft/' \
         --exclude 'wp-content/plugins/updraftplus/' \
+        --exclude 'wp-content/themes/rcmb/node_modules/' \
         --exclude 'w3tc-config/' \
         --exclude 'upgrade/' \
         --exclude '*.log' \
