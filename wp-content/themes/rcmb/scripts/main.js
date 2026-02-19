@@ -14,7 +14,6 @@ jQuery(document).ready(function($) {
     }
 });
 
-<<<<<<< HEAD
 jQuery(document).ready(function ($) {
 
   // Faculty search
@@ -64,7 +63,6 @@ jQuery(document).ready(function ($) {
 });
 
 
-=======
 // start faq section
 jQuery(document).ready(function ($) {
 
@@ -108,5 +106,4 @@ jQuery(document).ready(function ($) {
 
 });
 // end faq section
->>>>>>> user/sujata
 
