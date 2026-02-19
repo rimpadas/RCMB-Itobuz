@@ -80,7 +80,7 @@ function astra_blog_listing_shortcode() {
         <div class="featured-post" id="featured-section">
           <div class="featured-image">
             <?php the_post_thumbnail('large'); ?>
-            <span class="card-badge">Featured Story</span>
+            <span class="card-badge featured-badge">Featured Story</span>
           </div>
 
           <div class="featured-content">
@@ -89,7 +89,9 @@ function astra_blog_listing_shortcode() {
           </p>
             <h2><?php the_title(); ?></h2>
             <p><?php echo wp_trim_words(get_the_excerpt(), 28); ?></p>
-            <a href="<?php the_permalink(); ?>" class="read-now-btn">Read Now</a>
+            <a href="<?php the_permalink(); ?>" class="btn-register btn-learn-more">
+              <span>Read Now</span>
+            </a>
           </div>
         </div>
       </div>

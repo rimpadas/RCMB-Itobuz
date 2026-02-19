@@ -1,11 +1,14 @@
 .event-section {
     font-family: "Inter", sans-serif;
-     @media (max-width: 992px) {
+
+    @media (max-width: 992px) {
         padding: 80px 0
-    } 
-    @media (max-width: 576px) {
-         padding: 60px 0;
     }
+
+    @media (max-width: 576px) {
+        padding: 60px 0;
+    }
+
     .blog-no-results {
         padding: 0;
     }
@@ -24,6 +27,7 @@
         .featured-image-section {
             border-radius: 10px;
             overflow: hidden;
+
             @media (max-width: 576px) {
                 margin-bottom: 20px
             }
@@ -37,7 +41,7 @@
     }
 
     .featured-content {
-        padding-bottom: 100px;
+        padding-bottom: 80px;
 
         @media(max-width: 1024px) {
             padding-bottom: 50px;
@@ -56,14 +60,14 @@
     .featured-content {
         h2 {
             margin: 20px 0 10px;
-            max-width: 400px;
+            max-width: 95%;
         }
 
         .excerpt {
             font-size: 18px;
             margin-bottom: 40px;
             color: #6A7282;
-            max-width: 520px;
+            max-width: 95%;
         }
     }
 
@@ -95,6 +99,10 @@
 
     }
 
+    .button-grid {
+        gap: 10px;
+    }
+
     .location {
         position: relative;
         padding-left: 32px;
@@ -122,46 +130,107 @@
         }
     }
 
-    .btn-register {
-        display: inline-block;
-        background: #C10007;
-        color: #fff;
-        padding: 12px 40px;
-        text-decoration: none !important;
-        font-size: 16px;
-        transition: all 0.3s ease;
-        &:hover {
-            background: #9e0005;
-            transform: translateY(-2px);
-            border-radius: 2px;
-        }
-    }
-
-    .btn-learn-more {
-        display: inline-block;
-        font-size: 16px;
-        padding: 12px 0;
-        text-decoration: none !important;
-        border-bottom: 2px solid #101828;
-        color: #101828;
-        transition: all 0.3s ease;
-        &:hover {
-            color: #C10007;
-            border-color: #C10007;
-        }
-    }
-
     .event-link {
         font-size: 14px;
         padding: 5px 0;
         margin-top: 25px;
         transition: all 0.3s ease;
+        display: inline-block;
+        text-decoration: none !important;
+        border-bottom: 1px solid #101828;
+        color: #101828;
+
         &:hover {
             color: #C10007;
             border-color: #C10007;
         }
     }
 
+}
+
+.btn-register {
+    border: 1px solid #b71a34;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 9px 24px;
+    padding-right: 48px;
+    color: #fff;
+    position: relative;
+    background: #b71a34;
+    display: inline-block;
+    text-decoration: none !important;
+    transition: all 0.3s ease;
+    overflow: hidden;
+
+    &::after {
+        content: "";
+        position: absolute;
+        right: 24px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 13px;
+        height: 14.16px;
+        background-color: #fff;
+        mask: url("./images/right-arrow.svg") no-repeat center;
+        mask-size: contain;
+        -webkit-mask: url("./images/right-arrow.svg") no-repeat center;
+        -webkit-mask-size: contain;
+        transition: background-color 0.3s ease;
+    }
+
+    &::before {
+        content: "";
+        position: absolute;
+        bottom: -50%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: #e9183a;
+        transition: width .45s ease, height .45s ease;
+        z-index: 0;
+    }
+
+    span {
+        position: relative;
+        z-index: 2;
+    }
+
+    &:hover {
+        border-color: #e9183a;
+        color: #fff;
+
+        &::before {
+            width: 200%;
+            height: 200%;
+        }
+
+        &::after {
+            background-color: #ffffff;
+        }
+    }
+}
+
+
+.btn-learn-more {
+    border-color: #000000;
+    color: #000000;
+    background: none;
+
+    &::before {
+        background: #005b96;
+    }
+
+    &::after {
+        background-color: #000000;
+    }
+
+    &:hover {
+        color: #ffffff;
+        border-color: #ffffff;
+    }
 }
 
 .time {
@@ -205,6 +274,7 @@
     grid-template-columns: repeat(2, 1fr);
     row-gap: 40px;
     column-gap: 20px;
+
     @media (max-width: 576px) {
         grid-template-columns: 1fr;
     }

@@ -19,10 +19,18 @@
 
 .life-slider {
     .swiper-slide {
+        height: 193px;
         overflow: hidden;
         border-radius: 20px;
+
+        @media (max-width: 1024px) {
+            border-radius: 15px;
+            height: 150px;
+        }
+
         @media(max-width: 768px) {
             border-radius: 10px;
+            height: 120px;
         }
 
         img {

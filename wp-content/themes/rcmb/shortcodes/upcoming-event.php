@@ -28,7 +28,7 @@ function rcmb_events_listing_shortcode() {
             <form class="rcmb-event-search archive-search" onsubmit="return false;">
                 <input type="text" 
                     id="event_live_search"
-                    placeholder="Search events..."
+                    placeholder="Search news articles..."
                     autocomplete="off">
             </form>
         </div>
@@ -86,9 +86,13 @@ function rcmb_events_listing_shortcode() {
                                 <?php endif; ?>
                             </p>
                         </div>
-                        <div class="info-grid">
-                            <a href="<?php the_permalink(); ?>" class="btn-register">Register Now</a>
-                            <a href="<?php the_permalink(); ?>" class="btn-learn-more">Learn More</a>
+                        <div class="info-grid button-grid">
+                            <a href="<?php the_permalink(); ?>" class="btn-register">
+                                <span>Register Now</span>
+                            </a>
+                            <a href="<?php the_permalink(); ?>" class="btn-register btn-learn-more">
+                                <span>Learn More</span>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -158,13 +162,13 @@ function rcmb_events_listing_shortcode() {
 
                         <!-- Category -->
                         <?php if ($terms && !is_wp_error($terms)) : ?>
-                            <div class="event-category">
+                            <p class="event-date event-category">
                                 <?php foreach ($terms as $term) : ?>
                                     <span class="event-cat-item">
                                         <?php echo esc_html($term->name); ?>
                                     </span>
                                 <?php endforeach; ?>
-                            </div>
+                                </p>
                         <?php endif; ?>
                     </div>
 
