@@ -27,7 +27,7 @@ NC='\033[0m' # No Color
 # ================================================================
 
 # Default local project path
-DEFAULT_LOCAL_PATH="/Volumes/data/shared-projects/rcmb.in/rcmb"
+DEFAULT_LOCAL_PATH="/Volumes/shared-code/rcmb.in/rcmb"
 
 # Local project path - can be passed as parameter or prompt user
 if [ -z "$1" ]; then
@@ -71,10 +71,10 @@ DOCKER_PROJECT_PATH="/var/www/html/rcmb"
 # URLs to search and replace
 LOCAL_URLS=(
     "http://localhost:8099"
-    "http://192.168.68.140:8099/rcmb-kunal"
-    "http://192.168.68.140:8099/rcmb-rimpa"
-    "http://192.168.68.140:8099/rcmb-sujata"
-    "http://192.168.68.140:8099/rcmb"
+    "http://192.168.68.126:8099/rcmb-kunal"
+    "http://192.168.68.126:8099/rcmb-rimpa"
+    "http://192.168.68.126:8099/rcmb-sujata"
+    "http://192.168.68.126:8099/rcmb"
     "http://rcmb-local:8099/rcmb-kunal"
     "http://rcmb-local:8099"
 )
