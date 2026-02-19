@@ -29,11 +29,11 @@ jQuery(document).ready(function ($) {
         },
         768: {
           slidesPerView: slidesTablet,
-          spaceBetween: 15
+          spaceBetween: 10
         },
         1024: {
           slidesPerView: slidesDesktop,
-          spaceBetween: 18
+          spaceBetween: 20
         }
       }
     });

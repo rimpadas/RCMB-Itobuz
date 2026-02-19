@@ -815,13 +815,17 @@ p {
 
 .blogSection {
     .uagb-post__inner-wrap {
+        .uagb-image-ratio-inherit {
+            height: 220px !important;
+        }
         img {
+            width: 100%;
+            object-fit: cover;
             transition: all 0.3s ease-in-out;
         }
 
         &:hover {
             img {
-
                 transform: scale(1.05);
             }
         }

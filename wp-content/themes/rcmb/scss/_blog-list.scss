@@ -93,7 +93,7 @@
     display: grid;
     grid-template-columns: 1.2fr 1fr;
     gap: 20px;
-    padding: 60px 90px;
+    padding: 60px;
     font-family: "Inter", sans-serif;
 
     @media (max-width: 992px) {
@@ -107,7 +107,6 @@
   position: relative;
   overflow: hidden;
   border-radius: 10px;
-  height: 460px;
 
   @media (max-width: 992px) {
     height: 200px;
@@ -120,6 +119,9 @@
     object-fit: cover;
   }
 }
+.featured-content {
+  padding-bottom: 80px;
+}
 
 .card-badge {
   position: absolute;
@@ -127,15 +129,20 @@
   left: 24px;
   background: #c40000;
   color: #fff;
-  padding: 8px 15px;
-  font-size: 16px;
+  padding: 2px 15px;
+  font-size: 14px;
   border-radius: 8px;
   font-family: "Inter", sans-serif;
+}
+.featured-badge {
+  padding: 4px 15px;
+  font-size: 16px;
 }
 
 .featured-content h2 {
   font-size: 32px;
   margin: 20px 0 40px;
+  font-weight: 400;
   color: #101828;
   letter-spacing: -0.31px;
 }
@@ -184,39 +191,6 @@
   margin-bottom: 20px;
 }
 
-.blog-archive .read-now-btn {
-  display: inline-block;
-  padding: 7px 24px;
-  padding-right: 48px;
-  border: 1px solid #000;
-  border-radius: 10px;
-  font-size: 16px;
-  font-weight: 500;
-  color: #000;
-  text-decoration: none;
-  transition: 0.3s;
-  position: relative;
-  height: 40px;
-
-  &::after {
-    content: "";
-    position: absolute;
-    right: 24px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 13px;
-    height: 14px;
-    background: url("./images/right-arrow.svg") no-repeat 0 0;
-    background-size: contain;
-  }
-}
-
-.blog-archive .read-now-btn:hover {
-  background: #005b96;
-  border-color: #005b96;
-  color: #000;
-}
-
 /* ===============================
    CATEGORY FILTERS
 =================================*/
@@ -224,7 +198,7 @@
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
-  margin-bottom: 40px;
+  margin-bottom: 80px;
   justify-content: center;
 
   a {
