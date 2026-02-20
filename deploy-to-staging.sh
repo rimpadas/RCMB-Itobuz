@@ -70,7 +70,6 @@ DOCKER_PROJECT_PATH="/var/www/html/rcmb"
 
 # URLs to search and replace
 LOCAL_URLS=(
-    "http://localhost:8099"
     "http://192.168.68.126:8099/rcmb-dev"
     "http://192.168.68.126:8099/rcmb-rimpa"
     "http://192.168.68.126:8099/rcmb-sujata"
