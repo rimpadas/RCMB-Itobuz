@@ -65,8 +65,7 @@ jQuery(document).ready(function ($) {
 
 // start faq section
 jQuery(document).ready(function ($) {
-
-  const $searchInput = $('input[type="search"], input[placeholder*="Search"]');
+  const $searchInput = $('.faq-search .wp-block-search__input');
   const $faqItems = $('.wp-block-accordion-item');
   const $noData = $('.faq-no-data');
 
