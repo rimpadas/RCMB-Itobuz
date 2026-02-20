@@ -74,6 +74,7 @@ LOCAL_URLS=(
     "http://192.168.68.126:8099/rcmb-rimpa"
     "http://192.168.68.126:8099/rcmb-sujata"
     "http://192.168.68.126:8099/rcmb"
+    "http://192.168.68.126:8099"
 )
 STAGING_URL="https://${REMOTE_DOMAIN}"
 
