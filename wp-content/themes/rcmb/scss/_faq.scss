@@ -130,17 +130,16 @@
       height: 6px;
       width: 11px;
       right: 40px;
-      transition: transform 0.5s ease-in-out;
+      transition: transform 0.3s ease;
 
       @media (max-width: 767px) {
         right: 30px;
       }
     }
-
-    .wp-block-accordion-item.is-open .wp-block-accordion-heading__toggle::after {
+  }
+  .wp-block-accordion-item.is-open .wp-block-accordion-heading__toggle::after {
       transform: rotate(180deg);
     }
-  }
 
   .wp-block-accordion-heading__toggle-icon {
     display: none !important;
@@ -164,4 +163,20 @@
 
 .faq-no-data {
   display: none;
+}
+
+.nearby-amenities {
+  .swiper-slide {
+    overflow: hidden;
+    border-radius: 13px;
+    .swiper-content {
+      padding: 0 !important;
+    }
+
+    img {
+      width: 100% !important;
+      object-fit: cover;
+      height: 100% !important;
+    }
+  }
 }

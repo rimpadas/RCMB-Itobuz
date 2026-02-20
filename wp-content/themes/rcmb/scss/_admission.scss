@@ -17,17 +17,33 @@
    Admission Accordion
 ================================ */
 .admissionAccordion {
+  .wp-block-accordion-heading__toggle-icon {
+    display: none !important;
+  }
 
   .wp-block-accordion-heading__toggle {
     font-weight: 400;
     font-size: 20px;
     border: none;
     padding-left: 20px;
+    background: none !important;
+    color: #000000;
   }
 
-  .wp-block-accordion-heading__toggle-icon {
-    font-weight: 400;
+  .wp-block-accordion-heading__toggle::after {
+    content: '';
+    position: absolute;
+    background-image: url("./images/down-arrow.svg");
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 6px;
+    width: 11px;
+    right: 25px;
     transition: transform 0.3s ease;
+  }
+
+  .wp-block-accordion-item.is-open .wp-block-accordion-heading__toggle::after {
+    transform: rotate(180deg);
   }
 
   .wp-block-accordion-item {
@@ -63,7 +79,7 @@
     margin-bottom: 15px;
 
     @media (min-width: 1024px) {
-       gap: 20px;
+      gap: 20px;
     }
   }
 
@@ -85,8 +101,8 @@
     flex-direction: column;
     justify-content: center;
     transition: background-color 0.35s ease,
-                transform 0.25s ease,
-                box-shadow 0.25s ease;
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
 
     @media (min-width: 1400px) {
       width: 245px;
@@ -120,7 +136,7 @@
 ================================ */
 .admissionLoanSectionP {
   @media (min-width: 1024px) {
-  margin-top: 15px;
+    margin-top: 15px;
   }
 }
 
@@ -131,7 +147,7 @@
 
 .admissionLoanSectionParagraph {
   @media (min-width: 1024px) {
-  padding-bottom: 15px !important;
+    padding-bottom: 15px !important;
   }
 }
 

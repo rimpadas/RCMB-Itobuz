@@ -106,3 +106,11 @@ jQuery(document).ready(function ($) {
 });
 // end faq section
 
+
+// slider gap issue
+jQuery(document).ready(function ($) {
+  new Swiper('.nearby-amenities', {
+    spaceBetween: 20,   // 👈 This controls the gap
+  });
+});
+

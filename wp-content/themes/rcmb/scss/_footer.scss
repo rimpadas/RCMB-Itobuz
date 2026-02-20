@@ -2,19 +2,36 @@
     padding-top: 85px;
     padding-bottom: 120px;
 
+    .site-footer-above-section-1 {
+        padding-right: 10px;
+    }
+
+    .site-footer-above-section-3 {
+        padding-left: 30px;
+        @media (max-width: 1024px) {
+            padding-left: 0;
+        }
+    }
+
     h2 {
         text-transform: uppercase;
         font-weight: 600;
         margin-bottom: 0;
         letter-spacing: 0;
     }
+
+    h4 {
+        margin-bottom: 18px;
+    }
+
     nav {
         ul {
             li {
-                margin-top: 20px;
+                margin-top: 15px;
 
                 a {
                     white-space: nowrap;
+                    font-size: 15px;
                 }
             }
         }
@@ -22,9 +39,10 @@
 
     p {
         margin: 0;
+        font-size: 15px;
 
         a {
-            margin-top: 20px;
+            margin-top: 18px;
             display: inline-block;
         }
     }
@@ -74,4 +92,8 @@
             }
         }
     }
+}
+
+.address-info {
+    font-size: 15px;
 }

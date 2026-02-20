@@ -30,7 +30,7 @@ function astra_blog_listing_shortcode() {
           </p>
         </div>
 
-        <form class="archive-search" method="get">
+        <form class="archive-search" onsubmit="return false;">
           <input type="search"
             name="s"
             id="live-search"
