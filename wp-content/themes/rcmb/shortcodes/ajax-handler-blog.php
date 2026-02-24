@@ -33,8 +33,9 @@ function live_blog_search() {
 
     $args = [
         'post_type'      => 'post',
-        'posts_per_page' => 7,
+        'posts_per_page' => 6,
         's'              => $keyword,
+        'ignore_sticky_posts' => 1,
     ];
 
     $query = new WP_Query($args);
