@@ -32,10 +32,17 @@ function live_blog_search() {
     $keyword = sanitize_text_field($_POST['keyword']);
 
     $args = [
-        'post_type'      => 'post',
-        'posts_per_page' => 7,
-        's'              => $keyword,
+      'post_type' => 'post',
+      's'         => $keyword,
     ];
+
+    if ( ! empty($keyword) ) {
+      // Search
+    $args['posts_per_page'] = -1;
+    } else {
+      // Normal load
+      $args['posts_per_page'] = 6;
+    }
 
     $query = new WP_Query($args);
 
