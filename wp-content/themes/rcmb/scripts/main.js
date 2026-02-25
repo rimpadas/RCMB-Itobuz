@@ -84,24 +84,43 @@ jQuery(document).ready(function ($) {
     }
   });
 
-  $searchInput.on('keyup', function () {
-    const value = $(this).val().toLowerCase().trim();
+ $searchInput.on('keyup', function () {
+
+    let rawValue = $(this).val();
+
+    // If starts with space → make empty
+    if (/^\s/.test(rawValue)) {
+        $(this).val('');
+        $faqItems.show();
+        $noData.fadeOut(150);
+        return;
+    }
+
+    // If only spaces → make empty
+    if (rawValue.trim().length === 0) {
+        $(this).val('');
+        $faqItems.show();
+        $noData.fadeOut(150);
+        return;
+    }
+
+    const value = rawValue.toLowerCase().trim();
     let visibleCount = 0;
 
     $faqItems.each(function () {
-      const text = $(this).text().toLowerCase();
-      const isMatch = text.indexOf(value) > -1;
+        const text = $(this).text().toLowerCase();
+        const isMatch = text.indexOf(value) > -1;
 
-      $(this).toggle(isMatch);
+        $(this).toggle(isMatch);
 
-      if (isMatch) visibleCount++;
+        if (isMatch) visibleCount++;
     });
 
     // Show / hide "No data found"
     visibleCount === 0
-      ? $noData.fadeIn(150)
-      : $noData.fadeOut(150);
-  });
+        ? $noData.fadeIn(150)
+        : $noData.fadeOut(150);
+});
 
 });
 // end faq section
