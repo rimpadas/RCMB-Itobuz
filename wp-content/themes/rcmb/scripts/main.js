@@ -85,7 +85,7 @@ jQuery(document).ready(function ($) {
   });
 
   $searchInput.on('keyup', function () {
-    const value = $(this).val().toLowerCase();
+    const value = $(this).val().toLowerCase().trim();
     let visibleCount = 0;
 
     $faqItems.each(function () {

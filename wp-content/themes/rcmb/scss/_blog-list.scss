@@ -148,7 +148,7 @@
 }
 
 .featured-meta {
-  a {
+  .research {
     color: #C10007;
     background-color: #FEF2F2;
     font-size: 14px;
@@ -157,14 +157,9 @@
     border-radius: 8px;
     margin-right: 36px;
     transition: all 0.3s ease;
-
-    &:hover {
-      background-color: #C10007;
-      color: #fff;
-    }
   }
 
-  span {
+  .date-time {
     color: #6A7282;
     font-size: 14px;
     line-height: 20px;

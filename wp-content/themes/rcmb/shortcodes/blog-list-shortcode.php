@@ -66,26 +66,45 @@ function astra_blog_listing_shortcode() {
          FEATURED POST
     ====================== -->
    <?php
-    $featured = new WP_Query(array_merge($base_args, [
-      'posts_per_page' => 1,
-      'ignore_sticky_posts' => 1,
-    ]));
+      $featured_cat = get_category_by_slug('featured-story');
+      $featured_post_id = 0;
 
-    if ($featured->have_posts()) :
-      while ($featured->have_posts()) : $featured->the_post();
-      $featured_post_id = get_the_ID();
-    ?>
+      if ($featured_cat) {
+
+        $featured = new WP_Query([
+          'post_type' => 'post',
+          'posts_per_page' => 1,
+          'cat' => $featured_cat->term_id,
+          'ignore_sticky_posts' => 1,
+        ]);
+
+      } else {
+        $featured = new WP_Query();
+      }
+
+      if ($featured->have_posts()) :
+        while ($featured->have_posts()) : $featured->the_post();
+          $featured_post_id = get_the_ID();
+    ?> 
+    
     <div class="featured-post-wrapper">
       <div class="blog-container">
         <div class="featured-post" id="featured-section">
           <div class="featured-image">
             <?php the_post_thumbnail('large'); ?>
-            <span class="card-badge featured-badge">Featured Story</span>
+            <span class="card-badge featured-badge">
+              <?php
+                $cats = get_the_category();
+                if (!empty($cats)) {
+                    echo esc_html($cats[0]->name);
+                }
+              ?>
+            </span>
           </div>
 
           <div class="featured-content">
             <p class="featured-meta">
-              <?php the_category(', '); ?> <span><?php echo get_the_date(); ?></span>
+              <span class="research">Research</span> <span class="date-time"><?php echo get_the_date(); ?></span>
           </p>
             <h2><?php the_title(); ?></h2>
             <p><?php echo wp_trim_words(get_the_excerpt(), 28); ?></p>
@@ -114,7 +133,14 @@ function astra_blog_listing_shortcode() {
 
           <?php
           $categories = get_categories();
+
           foreach ($categories as $cat) :
+
+            // 👇 Skip Featured Story category
+            if ($cat->slug === 'featured-story') {
+                continue;
+            }
+
             $active = ($current_cat === $cat->term_id) ? 'active' : '';
           ?>
             <a href="?cat=<?php echo esc_attr($cat->term_id); ?>"
@@ -123,7 +149,6 @@ function astra_blog_listing_shortcode() {
             </a>
           <?php endforeach; ?>
         </div>
-
         <!-- =====================
             BLOG GRID
         ====================== -->
