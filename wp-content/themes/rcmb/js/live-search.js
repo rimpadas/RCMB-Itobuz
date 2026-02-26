@@ -1,20 +1,20 @@
-jQuery(document).ready(function($){
+jQuery(document).ready(function ($) {
 
     let typingTimer;
     const delay = 300;
 
-    $('#live-search').on('input', function(){
+    $('#live-search').on('input', function () {
 
         clearTimeout(typingTimer);
 
         let rawValue = $(this).val();
         let keyword = rawValue.trim();
-        if(rawValue.length > 0 && keyword.length === 0){
+        if (rawValue.length > 0 && keyword.length === 0) {
             $(this).val('');
             return;
         }
 
-        typingTimer = setTimeout(function(){
+        typingTimer = setTimeout(function () {
 
             $.ajax({
                 url: blog_ajax.ajax_url,
@@ -23,16 +23,18 @@ jQuery(document).ready(function($){
                     action: 'live_blog_search',
                     keyword: keyword
                 },
-                beforeSend: function() {
+                beforeSend: function () {
                     $('#blog-results').html('<p>Loading...</p>');
                 },
-                success: function(response) {
+                success: function (response) {
                     $('#blog-results').html(response);
 
                     // Hide pagination when searching
-                    if(keyword.length > 0){
+                    if (keyword.length > 0) {
+                        $('#featured-section').fadeOut(200);
                         $('#pagination-section').fadeOut(200);
                     } else {
+                        $('#featured-section').fadeIn(200);
                         $('#pagination-section').fadeIn(200);
                     }
                 }
