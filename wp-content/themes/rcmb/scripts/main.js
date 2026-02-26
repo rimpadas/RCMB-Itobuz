@@ -133,3 +133,10 @@ jQuery(document).ready(function ($) {
   });
 });
 
+// header apply button open in a new tab
+jQuery(document).ready(function ($) {
+  $('#menu-item-3570 > a').attr({
+    target: '_blank',
+    rel: 'noopener noreferrer'
+  });
+});
