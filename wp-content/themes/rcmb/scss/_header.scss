@@ -47,4 +47,25 @@
             }
         }
     }
+
+}
+
+.menu-item a:focus,
+.menu-item a:active,
+.menu-toggle-close,
+.menu-toggle {
+    outline: none !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+/* Apply Now Mobile Button Style */
+#ast-hf-mobile-menu > .menu-item:last-child > a {
+    background: #B71A34;
+    color: #fff !important;
+    border-radius: 10px;
+    text-align: center;
+    margin-left: 20px;
+    width: 130px;
+    margin: 15px;
 }

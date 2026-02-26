@@ -120,6 +120,70 @@
 
 .postGraduate {
     .feesTab {
+        .feesTableBox {
+            .feesTable {
+                border-radius: 10px;
+                background-color: #F5FBFF;
+                overflow: hidden;
+
+                .wp-block-columns {
+                    align-items: center !important;
+                }
+
+                .highlightBg {
+                    padding: 20px 40px;
+                    background-color: #005B96;
+                    margin-block-start: 0px !important;
+
+                    @media (max-width: 1024px) {
+                        padding: 15px 20px;
+                    }
+                }
+
+                .tableBg {
+                    padding: 20px 40px;
+                    border-bottom: 1px solid #A3DBFF;
+                    margin-block-start: 0px !important;
+
+                    @media (max-width: 1024px) {
+                        padding: 15px 20px;
+                    }
+
+                    p {
+                        color: #000000;
+                        font-size: 20px;
+                        font-weight: 400;
+                        margin: 0;
+
+                        @media (max-width: 1024px) {
+                            font-size: 16px;
+                        }
+                    }
+
+                    .smallText {
+                        margin-block-start: 0px !important;
+                        font-size: 14px;
+                    }
+                }
+
+                .borderNone {
+                    border-bottom: none;
+                }
+
+                p {
+                    color: #fff;
+                    font-size: 24px;
+                    font-weight: 500;
+                    letter-spacing: -5%;
+                    font-family: "Figtree", sans-serif;
+
+                    @media (max-width: 1024px) {
+                        font-size: 18px;
+                    }
+                }
+            }
+        }
+
         .uagb-tabs__body-wrap {
             border: none !important;
             padding: 0;
@@ -168,65 +232,5 @@
             }
         }
 
-    }
-
-    .feesTableBox {
-        .feesTable {
-            border-radius: 10px;
-            background-color: #F5FBFF;
-            overflow: hidden;
-
-            .highlightBg {
-                padding: 20px 40px;
-                background-color: #005B96;
-                margin-block-start: 0px !important;
-
-                @media (max-width: 1024px) {
-                    padding: 15px 20px;
-                }
-            }
-
-            .tableBg {
-                padding: 20px 40px;
-                border-bottom: 1px solid #A3DBFF;
-                margin-block-start: 0px !important;
-
-                @media (max-width: 1024px) {
-                    padding: 15px 20px;
-                }
-
-                p {
-                    color: #000000;
-                    font-size: 20px;
-                    font-weight: 400;
-                    margin: 0;
-
-                    @media (max-width: 1024px) {
-                        font-size: 16px;
-                    }
-                }
-
-                .smallText {
-                    margin-block-start: 0px !important;
-                    font-size: 14px;
-                }
-            }
-
-            .borderNone {
-                border-bottom: none;
-            }
-
-            p {
-                color: #fff;
-                font-size: 24px;
-                font-weight: 500;
-                letter-spacing: -5%;
-                font-family: "Figtree", sans-serif;
-
-                @media (max-width: 1024px) {
-                    font-size: 18px;
-                }
-            }
-        }
     }
 }
