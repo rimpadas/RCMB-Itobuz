@@ -73,7 +73,7 @@ function rcmb_program_list_latest_shortcode($atts) {
                     </div>
                     
                     <div class="program-actions">
-                      <a href="https://apply.rcmb.in/lp/enquiry.html" class="btn btn-outline">
+                      <a href="https://apply.rcmb.in/lp/enquiry.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
                         <span>Enquire Now </span>
                         <span class="arrow">
                           <svg width="15" height="13" viewBox="0 0 15 13" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -82,7 +82,7 @@ function rcmb_program_list_latest_shortcode($atts) {
                         </span>
                       </a>
 
-                      <a href="https://apply.rcmb.in/" class="btn btn-primary">
+                      <a href="https://apply.rcmb.in/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
                         <span>Apply Now </span>
                         <span class="arrow">
                           <svg width="15" height="13" viewBox="0 0 15 13" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -187,7 +187,7 @@ function rcmb_program_list_by_tags_shortcode($atts) {
                     </div>
                     
                     <div class="program-actions">
-                      <a href="https://apply.rcmb.in/lp/enquiry.html" class="btn btn-outline">
+                      <a href="https://apply.rcmb.in/lp/enquiry.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
                         <span>Enquire Now </span>
                         <span class="arrow">
                           <svg width="15" height="13" viewBox="0 0 15 13" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -196,7 +196,7 @@ function rcmb_program_list_by_tags_shortcode($atts) {
                         </span>
                       </a>
 
-                      <a href="https://apply.rcmb.in/" class="btn btn-primary">
+                      <a href="https://apply.rcmb.in/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
                         <span>Apply Now </span>
                         <span class="arrow">
                           <svg width="15" height="13" viewBox="0 0 15 13" fill="none" xmlns="http://www.w3.org/2000/svg">
