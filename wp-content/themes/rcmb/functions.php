@@ -68,7 +68,7 @@ wp_localize_script('rcmb-ajax-js', 'rcmb_ajax_obj', array(
  * Direct Paperform API Integration for WP Forms
  * Sends form data directly to Paperform API when form is submitted
  */
-add_action('wpforms_process_complete', 'send_to_paperform_api', 10, 4);
+// add_action('wpforms_process_complete', 'send_to_paperform_api', 10, 4);
 function send_to_paperform_api($fields, $entry, $form_data, $entry_id) {
     
     // Only process for specific form ID
