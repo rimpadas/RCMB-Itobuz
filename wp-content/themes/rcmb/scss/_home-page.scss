@@ -892,3 +892,13 @@ p {
         display: block;
     }
 }
+
+.main-header-menu > .menu-item > .menu-link {
+    padding: 0 10px;
+}
+
+@media (min-width: 1400px) {
+    .main-header-menu > .menu-item > .menu-link {
+        padding: 0 14px;
+    }
+}

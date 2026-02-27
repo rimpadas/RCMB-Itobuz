@@ -54,3 +54,12 @@
     }
 }
 
+.infrastructureModal .uagb-modal-popup-wrap {
+
+  width: 90% !important;
+
+  @media (min-width: 768px) {
+    width: 100% !important;
+  }
+}
+
