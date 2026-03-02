@@ -1,0 +1,29 @@
+.it-slider-container {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    margin: auto;
+}
+.it-slider-wrapper {
+    display: flex;
+    transition: transform 0.6s ease-in-out;
+}
+.it-slide {
+    min-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+.it-slide-image img {
+    width: 100%;
+    height: auto;
+}
+.it-slide-text {
+    font-size: 24px;
+    font-weight: 600;
+    color: #2A2A37;
+    font-family: 'Figtree', sans-serif;
+    text-align: center;
+    transition: opacity 0.5s ease;
+}
