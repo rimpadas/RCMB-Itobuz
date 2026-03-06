@@ -69,3 +69,22 @@
     width: 130px;
     margin: 15px;
 }
+
+.main-header-menu > .menu-item-has-children > a {
+  pointer-events: none;
+  cursor: default;
+}
+.main-header-menu .menu-item-has-children > a .dropdown-menu-toggle svg{
+    transition: transform 0.3s ease;
+}
+.main-header-menu .menu-item-has-children:hover > a .dropdown-menu-toggle svg{
+    transform: rotate(180deg);
+}
+.main-header-menu .sub-menu li a {
+    border-bottom: none !important;
+    padding: 8px 18px !important;
+}
+.main-header-menu .sub-menu li a:hover {
+    background: #f2f2f2;
+    color: #B71A34;
+}
