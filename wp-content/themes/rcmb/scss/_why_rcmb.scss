@@ -1,49 +1,65 @@
 .placementRecognition {
-    .mock-box {
-
+    .animated-text-wrapper {
+        height: 64px;
+        overflow: hidden;
+        position: relative;
     }
-    .animated-text-wrapper{
-  height: 64px;          /* একটার height */
-  overflow: hidden;
-  position: relative;
-}
 
-.text-slide {
-  display: flex;
-  flex-direction: column;
-  animation: slideUp 5s infinite;
-}
+    .text-slide {
+        display: flex;
+        flex-direction: column;
+        animation: slideUp 5s infinite;
+    }
 
-.text-slide h3 {
-  height: 64px;
-  margin: 0;
-  display: flex;
-  align-items: center;
-}
+    .text-slide h3 {
+        height: 64px;
+        margin: 0;
+        display: flex;
+        align-items: center;
+    }
 
-@keyframes slideUp {
-  0%   { transform: translateY(0); }
-  45%  { transform: translateY(0); }
-  50%  { transform: translateY(-64px); }
-  95%  { transform: translateY(-64px); }
-  100% { transform: translateY(0); }
-}
+    @keyframes slideUp {
+        0% {
+            transform: translateY(0);
+        }
+
+        45% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-64px);
+        }
+
+        95% {
+            transform: translateY(-64px);
+        }
+
+        100% {
+            transform: translateY(0);
+        }
+    }
+
     p {
         margin-block-start: 0 !important;
         margin-block-end: 0 !important;
     }
+
     .uagb-ifb-image-content {
         border-radius: 20px;
         overflow: hidden;
     }
+
     .shadowBox {
         background-color: #F9F9F9;
         border-radius: 25px;
         padding: 20px 22px;
     }
+
     .text-amination {
         padding: 0 22px;
     }
+
     .shadowBox.noRadious {
         border-radius: 0;
     }
@@ -114,6 +130,11 @@
 .rcmb-banner-text p {
     width: 70%;
 }
+@media (max-width: 1024px) {
+    .rcmb-banner-text p {
+        width: 85%;
+    }
+}
 
 @media (max-width: 767px) {
     .rcmb-banner-text p {
@@ -135,6 +156,9 @@
             font-size: 16px;
             max-width: 70%;
             margin: 0 auto;
+            @media (max-width: 1024px) {
+                max-width: 100%;
+            }
         }
 
         .uagb-ifb-image-content {
@@ -144,4 +168,35 @@
         }
     }
 
+}
+
+.industrySlider {
+    .swiperSlider .uagb-ifb-image-content img {
+        width: 50px !important;
+        border-radius: 0 !important;
+    }
+}
+
+.profileSlider {
+    position: relative;
+    padding-bottom: 0 !important;
+
+    &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -1px;
+        width: 100%;
+        height: 100px;
+        z-index: 9;
+        background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(249, 249, 249, 0.82) 80%, #f6f6f6 100%);
+    }
+}
+
+.excellenceBox {
+
+    .wp-block-lazyblock-awards-slider,
+    .wp-block-uagb-advanced-heading {
+        margin-block-start: 10px;
+    }
 }
