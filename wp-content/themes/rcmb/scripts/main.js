@@ -140,3 +140,7 @@ jQuery(document).ready(function ($) {
     rel: 'noopener noreferrer'
   });
 });
+// remove image tooltip
+jQuery(document).ready(function($){
+    $('img').removeAttr('title');
+});
