@@ -3,6 +3,10 @@
     .uagb-tabs__wrap .uagb-tabs__body-container {
     padding: 0 !important;
   }
+      p a strong {
+    color: #046bd2 !important;
+    text-decoration: underline !important;
+  }
 
   .faqSearchWrapper {
     padding: 0 10px;
@@ -61,11 +65,6 @@
   .faq-section-tabs {
     max-width: 900px;
     margin-top: 20px !important;
-
-    p a {
-    color: #046bd2 !important;
-    text-decoration: underline !important;
-  }
 
     ul {
       .uagb-tab {
