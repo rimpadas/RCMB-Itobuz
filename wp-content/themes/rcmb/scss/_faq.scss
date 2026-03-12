@@ -1,6 +1,13 @@
 .faq-accordion-wrapper {
+
+    .uagb-tabs__wrap .uagb-tabs__body-container {
+    padding: 0 !important;
+  }
+
   .faqSearchWrapper {
     padding: 0 10px;
+
+
 
     form.wp-block-search {
       outline: none;
@@ -52,8 +59,13 @@
   }
 
   .faq-section-tabs {
-    max-width: 762px;
+    max-width: 900px;
     margin-top: 20px !important;
+
+    p a {
+    color: #046bd2 !important;
+    text-decoration: underline !important;
+  }
 
     ul {
       .uagb-tab {
@@ -90,7 +102,7 @@
 
     .uagb-tabs__body-wrap {
       margin-top: 40px;
-      padding: 0;
+      padding: 0 !important;
       border-width: 0;
 
       @media (max-width: 1024px) {
@@ -99,7 +111,7 @@
     }
 
     .uagb-tabs__wrap .uagb-tabs__body-container {
-      padding: 0;
+      padding: 0 !important;
     }
   }
 
