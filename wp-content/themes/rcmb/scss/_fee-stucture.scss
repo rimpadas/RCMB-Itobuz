@@ -97,6 +97,7 @@
     .firstBox {
         display: flex;
         justify-content: end;
+        margin-bottom: 0 !important;
 
         @media (max-width: 676px) {
             justify-content: center;
@@ -242,6 +243,10 @@
             }
         }
 
+    }
+
+    .wp-block-columns .wp-block-column:not(:last-child) {
+        margin-bottom: 0px !important;
     }
 }
 
