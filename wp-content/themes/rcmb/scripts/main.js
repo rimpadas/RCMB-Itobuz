@@ -1,17 +1,17 @@
 // campusLifeSection
 
 jQuery(document).ready(function($) {
-    // Check if the campus life section exists
-    if ($('.campusLifeSection').length) {
+  // Check if the campus life section exists
+  if ($('.campusLifeSection').length) {
         $('.campusLifeSection figure a').each(function() {
-            $(this).attr('data-lightbox', 'gallary 1');
-        });
+      $(this).attr('data-lightbox', 'gallary 1');
+    });
 
-        lightbox.option({
-            'resizeDuration': 200,
-            'wrapAround': true
-        })
-    }
+    lightbox.option({
+      'resizeDuration': 200,
+      'wrapAround': true
+    })
+  }
 });
 
 jQuery(document).ready(function ($) {
@@ -28,13 +28,13 @@ jQuery(document).ready(function ($) {
 
       if (!$searchInput.length) return;
 
-       // Stop WordPress search redirect
-    const $form = $searchInput.closest('form');
-    if ($form.length) {
-      $form.on('submit', function (e) {
-        e.preventDefault();
-      });
-    }
+      // Stop WordPress search redirect
+      const $form = $searchInput.closest('form');
+      if ($form.length) {
+        $form.on('submit', function (e) {
+          e.preventDefault();
+        });
+      }
 
       $searchInput.on('input', function () {
         const value = $(this).val().toLowerCase().trim();
@@ -71,7 +71,7 @@ jQuery(document).ready(function ($) {
 
   if (!$searchInput.length || !$faqItems.length) return;
 
-    // 🚫 Prevent form submit on Enter
+  // 🚫 Prevent form submit on Enter
   $searchInput.closest('form').on('submit', function (e) {
     e.preventDefault();
   });
@@ -84,43 +84,43 @@ jQuery(document).ready(function ($) {
     }
   });
 
- $searchInput.on('keyup', function () {
+  $searchInput.on('keyup', function () {
 
     let rawValue = $(this).val();
 
     // If starts with space → make empty
     if (/^\s/.test(rawValue)) {
-        $(this).val('');
-        $faqItems.show();
-        $noData.fadeOut(150);
-        return;
+      $(this).val('');
+      $faqItems.show();
+      $noData.fadeOut(150);
+      return;
     }
 
     // If only spaces → make empty
     if (rawValue.trim().length === 0) {
-        $(this).val('');
-        $faqItems.show();
-        $noData.fadeOut(150);
-        return;
+      $(this).val('');
+      $faqItems.show();
+      $noData.fadeOut(150);
+      return;
     }
 
     const value = rawValue.toLowerCase().trim();
     let visibleCount = 0;
 
     $faqItems.each(function () {
-        const text = $(this).text().toLowerCase();
-        const isMatch = text.indexOf(value) > -1;
+      const text = $(this).text().toLowerCase();
+      const isMatch = text.indexOf(value) > -1;
 
-        $(this).toggle(isMatch);
+      $(this).toggle(isMatch);
 
-        if (isMatch) visibleCount++;
+      if (isMatch) visibleCount++;
     });
 
     // Show / hide "No data found"
     visibleCount === 0
-        ? $noData.fadeIn(150)
-        : $noData.fadeOut(150);
-});
+      ? $noData.fadeIn(150)
+      : $noData.fadeOut(150);
+  });
 
 });
 // end faq section
@@ -142,5 +142,26 @@ jQuery(document).ready(function ($) {
 });
 // remove image tooltip
 jQuery(document).ready(function($){
-    $('img').removeAttr('title');
+  $('img').removeAttr('title');
+});
+
+// mobile menu submenu toggle
+jQuery(document).on('click', '#ast-hf-mobile-menu .menu-item-has-children', function(e){
+
+    if(jQuery(e.target).closest('.sub-menu').length){
+        return;
+    }
+    if(!jQuery(e.target).closest('.ast-menu-toggle').length){
+        e.preventDefault();
+    }
+
+    var parent = jQuery(this);
+    jQuery('#ast-hf-mobile-menu .menu-item-has-children')
+        .not(parent)
+        .removeClass('submenu-open')
+        .children('.sub-menu')
+        .slideUp(300);
+    parent.toggleClass('submenu-open');
+    parent.children('.sub-menu').slideToggle(300);
+
 });
