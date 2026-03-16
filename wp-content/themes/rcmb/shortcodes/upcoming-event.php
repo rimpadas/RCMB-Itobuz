@@ -87,7 +87,7 @@ function rcmb_events_listing_shortcode() {
                             </p>
                         </div>
                         <div class="info-grid button-grid">
-                            <a href="<?php the_permalink(); ?>" class="btn-register">
+                            <a href="https://apply.rcmb.in/" class="btn-register" target="_blank">
                                 <span>Register Now</span>
                             </a>
                             <a href="<?php the_permalink(); ?>" class="btn-register btn-learn-more">
@@ -195,7 +195,7 @@ function rcmb_events_listing_shortcode() {
                             <?php endif; ?>
                         </p>
 
-                        <a href="<?php the_permalink(); ?>" class="event-link btn-learn-more">
+                        <a href="https://apply.rcmb.in/" class="event-link btn-learn-more" target="_blank">
                             Register
                         </a>
                     </div>

@@ -82,7 +82,10 @@
 }
 .main-header-menu .sub-menu li a {
     border-bottom: none !important;
+
+    @media (min-width: 922px) {
     padding: 8px 18px !important;
+    }
 }
 .main-header-menu .sub-menu li a:hover {
     background: #f2f2f2;
