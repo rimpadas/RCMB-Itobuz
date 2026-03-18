@@ -233,3 +233,10 @@ jQuery(document).ready(function ($) {
   });
 
 });
+
+jQuery(document).ready(function ($) {
+  $('.studentTestimonialBlock .uagb-post__image a, .studentTestimonialBlock .uagb-post__title a').each(function () {
+    var $link = $(this);
+    $link.replaceWith($link.contents());
+  });
+});

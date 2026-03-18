@@ -8,17 +8,21 @@
 @media (max-width: 1350px) {
   
   .photo-stack {
-    display: flex;
+    display: flex !important;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    width: 100%;
     gap: 12px;
     padding-left: 16px;
     padding-right: 16px;
+    height: 320px !important;
+    padding-left: 20px !important;
+   width: 330px !important;
+
   }
 
   .photo-stack.active {
     width: 100% !important;
+    padding-left: 0px !important;
   }
 
   /* Hide scrollbar - Chrome, Safari */
@@ -37,12 +41,33 @@
   }
 }
 
+@media (max-width: 976px) {
+  .photo-stack-container {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+
+  .photo-stack {
+    justify-content: center !important;
+     width: 100% !important;
+  }
+
+  .photo-stack.active {
+    justify-content: left !important;
+  }
+
+}
+
+@media (min-width: 977px) {
 .photo-stack-container {
   display: flex;
   align-items: center;
   width: 100% !important;
   max-width: 1240px !important;
 }
+}
+
 
 .photo-stack {
   position: relative;

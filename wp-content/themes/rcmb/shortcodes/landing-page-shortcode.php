@@ -9,9 +9,9 @@ function photo_stack_shortcode() {
     $images = [
         'trip-img-1.png',
         'trip-img-2.png',
-        'trip-img-3.png',
+        'trip-img-1.png',
         'trip-img-4.png',
-        'trip-img-5.png',
+        'trip-img-1.png',
     ];
 
     ob_start();
