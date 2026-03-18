@@ -842,12 +842,15 @@ p {
 /* Home slider child cards */
 .home-child-slider {
     background-color: #F9F9F9;
-    padding: 15px 10px;
     border-radius: 8px;
     box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: center;
+
+    @media (min-width: 1024px) {
+       padding: 15px 10px;
+    }
 }
 
 /* Optional: center image nicely */
