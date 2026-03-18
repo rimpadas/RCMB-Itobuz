@@ -1,0 +1,192 @@
+#post-4960 {
+
+  .landingNumbers {
+  border-left: 2px solid #4D4D4D;
+  }
+
+/* ================= MOBILE ================= */
+@media (max-width: 1350px) {
+  
+  .photo-stack {
+    display: flex !important;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 12px;
+    padding-left: 16px;
+    padding-right: 16px;
+    height: 320px !important;
+    padding-left: 20px !important;
+   width: 330px !important;
+
+  }
+
+  .photo-stack.active {
+    width: 100% !important;
+    padding-left: 0px !important;
+  }
+
+  /* Hide scrollbar - Chrome, Safari */
+  .photo-stack::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Hide scrollbar - Firefox */
+  .photo-stack {
+    scrollbar-width: none;
+  }
+
+  /* Hide scrollbar - IE/Edge */
+  .photo-stack {
+    -ms-overflow-style: none;
+  }
+}
+
+@media (max-width: 976px) {
+  .photo-stack-container {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+
+  .photo-stack {
+    justify-content: center !important;
+     width: 100% !important;
+  }
+
+  .photo-stack.active {
+    justify-content: left !important;
+  }
+
+}
+
+@media (min-width: 977px) {
+.photo-stack-container {
+  display: flex;
+  align-items: center;
+  width: 100% !important;
+  max-width: 1240px !important;
+}
+}
+
+
+.photo-stack {
+  position: relative;
+  width: 232px;
+  height: 288px;
+  transition: all 0.6s ease;
+}
+
+.photo-stack img {
+  position: absolute;
+  width: auto;
+  height: 288px;
+  border-radius: 10px;
+  object-fit: cover;
+  transform: translateX(0px) scale(0.96);
+  cursor: pointer;
+  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1),
+              opacity 0.3s ease;
+}
+
+/* Initial stacked state */
+.photo-stack img:nth-child(1) { transform: rotate(0deg); z-index: 5; }
+.photo-stack img:nth-child(2) { transform: rotate(-8deg); z-index: 4; }
+.photo-stack img:nth-child(3) { transform: rotate(8deg); z-index: 3; }
+.photo-stack img:nth-child(4) { transform: rotate(-14deg); z-index: 2; }
+.photo-stack img:nth-child(5) { transform: rotate(14deg); z-index: 1; }
+
+/* ✨ EXPAND: smooth left → right spread */
+.photo-stack.active img:nth-child(1) {
+  transform: translateX(1000px) scale(1);
+  opacity: 1;
+  transition-delay: 0.26s;
+}
+
+.photo-stack.active img:nth-child(2) {
+  transform: translateX(750px) scale(1);
+  opacity: 1;
+  transition-delay: 0.20s;
+}
+
+.photo-stack.active img:nth-child(3) {
+  transform: translateX(500px) scale(1);
+  opacity: 1;
+  transition-delay: 0.14s;
+}
+
+.photo-stack.active img:nth-child(4) {
+  transform: translateX(250px) scale(1);
+  opacity: 1;
+  transition-delay: 0.08s;
+}
+
+.photo-stack.active img:nth-child(5) {
+  transform: translateX(0px) scale(1);
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+/* ✨ COLLAPSE: reverse (right → left) */
+.photo-stack img:nth-child(1) { transition-delay: 0.32s; }
+.photo-stack img:nth-child(2) { transition-delay: 0.24s; }
+.photo-stack img:nth-child(3) { transition-delay: 0.16s; }
+.photo-stack img:nth-child(4) { transition-delay: 0.08s; }
+.photo-stack img:nth-child(5) { transition-delay: 0s; }
+
+/* Expanded container */
+.photo-stack.active {
+ gap: 15px !important;
+  width: 100%;
+  max-width: 1240px;
+  height: 288px;
+}
+
+.photo-stack.active img {
+  width: 232px !important;
+  height: 288px;
+  transform: translateX(0);
+  opacity: 1;
+  animation: subtleShake 0.35s ease-in-out;
+}
+
+.exploreButtonContainer {
+  display: flex;
+  align-items: center;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.exploreBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  box-shadow: none !important;
+  border: none;
+  font-size: 16px !important;
+  cursor: pointer;
+  color: #000000 !important;
+}
+
+button, 
+.ast-button, 
+input#submit, 
+input[type="button"] {
+  font-weight: 400 !important;
+  font-size: 16px !important;
+}
+
+.explore-icon {
+  transition: transform 0.4s ease;
+}
+
+@keyframes blinkRays {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.rays {
+  animation: blinkRays 1s steps(1, end) infinite;
+}
+
+}

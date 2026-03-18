@@ -165,3 +165,78 @@ jQuery(document).on('click', '#ast-hf-mobile-menu .menu-item-has-children', func
     parent.children('.sub-menu').slideToggle(300);
 
 });
+
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".photo-stack-container").forEach(container => {
+    
+    const stack = container.querySelector(".photo-stack");
+    const btn = container.querySelector(".exploreBtn");
+
+    function toggleStack() {
+      stack.classList.toggle("active");
+
+      // Hide/show button
+      if (btn) {
+        btn.style.display = stack.classList.contains("active") ? "none" : "block";
+      }
+    }
+
+    // Button click
+    if (btn) btn.addEventListener("click", toggleStack);
+
+    // Image click
+    stack.querySelectorAll("img").forEach(img => {
+      img.addEventListener("click", toggleStack);
+    });
+
+  });
+});
+
+// Landing Page - Photo stack
+jQuery(document).ready(function ($) {
+
+  const $slider = $('#post-4960 .photo-stack');
+
+  let isDown = false;
+  let startX;
+  let scrollLeft;
+
+  $slider.on('mousedown', function (e) {
+    isDown = true;
+    startX = e.pageX;
+    scrollLeft = this.scrollLeft;
+  });
+
+  $slider.on('mouseleave mouseup', function () {
+    isDown = false;
+  });
+
+  $slider.on('mousemove', function (e) {
+    if (!isDown) return;
+    e.preventDefault();
+    const walk = (e.pageX - startX) * 1.2;
+    this.scrollLeft = scrollLeft - walk;
+  });
+
+  // Touch
+  let startTouchX = 0;
+
+  $slider.on('touchstart', function (e) {
+    startTouchX = e.originalEvent.touches[0].pageX;
+  });
+
+  $slider.on('touchmove', function (e) {
+    const touchX = e.originalEvent.touches[0].pageX;
+    const walk = (touchX - startTouchX);
+    this.scrollLeft -= walk;
+    startTouchX = touchX;
+  });
+
+});
+
+jQuery(document).ready(function ($) {
+  $('.studentTestimonialBlock .uagb-post__image a, .studentTestimonialBlock .uagb-post__title a').each(function () {
+    var $link = $(this);
+    $link.replaceWith($link.contents());
+  });
+});

@@ -8,6 +8,7 @@ require_once get_stylesheet_directory() . '/shortcodes/blog-list-shortcode.php';
 require_once get_stylesheet_directory() . '/shortcodes/ajax-handler-blog.php';
 require_once get_stylesheet_directory() . '/shortcodes/upcoming-event.php';
 require_once get_stylesheet_directory() . '/shortcodes/ajax-handler-event.php';
+require_once get_stylesheet_directory() . '/shortcodes/landing-page-shortcode.php';
 
 // BEGIN ENQUEUE PARENT ACTION
 // AUTO GENERATED - Do not modify or remove comment markers above or below:
