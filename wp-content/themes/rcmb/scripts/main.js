@@ -240,3 +240,32 @@ jQuery(document).ready(function ($) {
     $link.replaceWith($link.contents());
   });
 });
+
+// Enquiry form custom structure
+jQuery(document).ready(function ($) {
+  // ===== STATE + CITY =====
+  const stateField = $('input[placeholder="Enter your state"]').closest('.wpforms-field');
+  const cityField = $('input[placeholder="Enter your city"]').closest('.wpforms-field');
+
+  if (stateField.length && cityField.length) {
+    stateField.addClass('half-field');
+    cityField.addClass('half-field');
+
+    stateField.wrapAll('<div class="enquiry-form-row-one"></div>');
+    cityField.appendTo('.enquiry-form-row-one');
+  }
+
+  // ===== PROGRAM + CAPTCHA =====
+  const programField = $('.wpforms-field-select').first();
+  const captchaField = $('.wpforms-field-captcha').first();
+
+  if (programField.length && captchaField.length) {
+    programField.addClass('half-field');
+    captchaField.addClass('half-field');
+
+    programField.wrapAll('<div class="enquiry-form-row-two"></div>');
+    captchaField.appendTo('.enquiry-form-row-two');
+  }
+
+});
+
