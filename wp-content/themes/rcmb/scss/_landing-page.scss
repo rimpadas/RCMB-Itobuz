@@ -190,3 +190,42 @@ input[type="button"] {
 }
 
 }
+
+// enquiry form custom structure
+.enquiry-form-row-one,
+.enquiry-form-row-two {
+  display: flex;
+  gap: 20px;
+}
+
+.enquiry-form-row-one .half-field,
+.enquiry-form-row-two .half-field {
+  width: 50%;
+}
+
+.enquiry-form-row-one input,
+.enquiry-form-row-two input {
+  width: 100%;
+}
+
+@media (max-width: 767px) {
+  .enquiry-form-row-one,
+  .enquiry-form-row-two {
+    flex-direction: column;
+  }
+
+  .enquiry-form-row-one .half-field,
+  .enquiry-form-row-two .half-field {
+    width: 100%;
+  }
+}
+
+@media (min-width: 1300px) {
+  .wpforms-captcha-math input {
+    width: 100% !important;
+    max-width: 77% !important;
+  }
+}
+
+
+
