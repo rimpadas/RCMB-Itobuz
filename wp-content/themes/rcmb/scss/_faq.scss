@@ -67,6 +67,12 @@
     margin-top: 20px !important;
 
     ul {
+      padding: 0 10px 0 10px !important;
+
+      @media (min-width: 420px) {
+        padding: 0 !important;
+      }
+
       .uagb-tab {
         margin: 0;
         padding: 0;
