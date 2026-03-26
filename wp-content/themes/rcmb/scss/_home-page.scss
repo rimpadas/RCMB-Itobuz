@@ -468,16 +468,18 @@
         }
 
         &:focus {
-            outline: none;
-            border-color: #000000 !important;
+            // outline: none;
+            // border-color: #000000 !important;
 
-            .uagb-button__link {
-                color: #000000 !important;
-            }
+            // .uagb-button__link {
+            //     color: #000000 !important;
+            // }
 
-            .uagb-button__icon>svg {
-                fill: #000000 !important;
-            }
+            // .uagb-button__icon>svg {
+            //     fill: #000000 !important;
+            // }
+
+            display: none !important;
         }
 
         &::before {
