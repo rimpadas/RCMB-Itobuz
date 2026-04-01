@@ -13,9 +13,9 @@ function rcmb_events_listing_shortcode() {
     $search = isset($_GET['event_search']) ? sanitize_text_field($_GET['event_search']) : '';
 
     // ACF Options (Fetch once)
-    $heading     = get_field('heading', 'option');
-    $sub_heading = get_field('sub_heading', 'option');
-    $description = get_field('description', 'option');
+    $heading     = get_field('heading');
+    $sub_heading = get_field('sub_heading');
+    $description = get_field('description');
 ?>
 
 <div class="rcmb-events-wrapper">
