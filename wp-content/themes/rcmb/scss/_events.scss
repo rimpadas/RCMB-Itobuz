@@ -141,8 +141,8 @@
         color: #101828;
 
         &:hover {
-            color: #C10007;
-            border-color: #C10007;
+            color: #C10007 !important;
+            border-color: #C10007 !important;
         }
     }
 
@@ -200,7 +200,7 @@
 
     &:hover {
         border-color: #e9183a;
-        color: #fff;
+        color: #fff !important;
 
         &::before {
             width: 200%;
@@ -210,6 +210,9 @@
         &::after {
             background-color: #ffffff;
         }
+    }
+    &:focus {
+        display: none !important;
     }
 }
 
@@ -228,8 +231,11 @@
     }
 
     &:hover {
-        color: #ffffff;
-        border-color: #ffffff;
+        color: #ffffff !important;
+        border-color: #ffffff !important;
+    }
+    &:focus {
+        display: none !important;
     }
 }
 

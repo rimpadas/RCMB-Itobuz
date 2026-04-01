@@ -321,6 +321,9 @@
   :hover {
     text-decoration: underline;
   }
+  :focus {
+    display: none !important;
+  }
 }
 
 /* ===============================
