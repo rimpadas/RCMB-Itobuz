@@ -274,3 +274,10 @@ jQuery(document).ready(function ($) {
 
 });
 
+// remove focus from outline buttons after click
+jQuery(document).ready(function ($) {
+  $(document).on('mouseup touchend', '.outline-btn a', function () {
+    this.blur();
+  });
+});
+

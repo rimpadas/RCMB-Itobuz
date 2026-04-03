@@ -20,19 +20,19 @@ padding: 0px 10px;
   margin-bottom: 25px;
   height: 200px;
 
-   @media (min-width: 620px) {
-height: 300px;
+  @media (min-width: 620px) {
+   height: 300px;
   }
 
   @media (min-width: 1024px) {
-height: 450px;
+    height: 450px;
   }
 }
 
 .event-meta {
-    display: flex;
-    gap: 10px;
-    align-items: center;
+  display: flex;
+  gap: 10px;
+  align-items: center;
   font-size: 16px;
   color: #4D4D4D;
   margin-bottom: 10px;
@@ -45,9 +45,9 @@ height: 450px;
   margin-top: 20px;
   margin-bottom: 20px;
 
-    @media (min-width: 1024px) {
- font-size: 48px;
-  margin-bottom: 30px;
+  @media (min-width: 1024px) {
+   font-size: 48px;
+   margin-bottom: 30px;
   }
 }
 
