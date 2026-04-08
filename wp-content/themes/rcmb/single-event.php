@@ -46,7 +46,9 @@
               <article class="card">
                 <a href="<?php the_permalink(); ?>" class="card-link">
                 <?php if (has_post_thumbnail()) : ?>
+                  <div class="card-thumb">
                   <?php the_post_thumbnail('medium'); ?>
+                </div>
                 <?php endif; ?>
                 <p><?php the_title(); ?></p>
                 </a>

@@ -9,7 +9,7 @@ body.single-post .ast-container {
 }
 
 .post-wrapper {
-max-width: 1240px !important;
+  max-width: 1240px !important;
   padding: 0 10px;
   margin: 40px auto;
 }
@@ -54,7 +54,6 @@ max-width: 1240px !important;
   color: #4D4D4D;
   font-size: 16px;
   padding-bottom: 20px;
-
   border-bottom: 1px solid #eee;
 }
 
@@ -87,38 +86,69 @@ max-width: 1240px !important;
 
 .related-posts {
   margin: 30px 0 50px;
-}
 
-.related-posts h3 {
-  margin-bottom: 20px;
-  font-size: 24px;
-  font-weight: 600;
-}
+  h3 {
+    margin-bottom: 20px;
+    font-size: 24px;
+    font-weight: 600;
+  }
 
-.related-posts .related-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
+  .related-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
 
-.related-posts .card {
-  width: 100%;
-}
+  .card {
+    width: 100%;
 
-.related-posts .card img {
-  width: 100%;
-  border-radius: 8px;
-}
+    .card-link {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+    }
 
-.related-posts .card p {
-  margin-top: 12px;
-  font-size: 18px;
-  color: #000;
-  transition: color 0.3s ease;
+    .card-thumb {
+      border-radius: 8px;
+      overflow: hidden;
+    }
 
-        &:hover {
-          color: #046bd2 !important;
+    img {
+      width: 100%;
+      object-fit: cover;
+      transition: all 0.3s ease-in-out;
+      display: block;
+    }
+
+    /* hover effect */
+    .card-link:hover img {
+      transform: scale(1.05);
+    }
+
+    .card-link:active img {
+      transform: scale(1);
+    }
+
+    p {
+      margin-top: 12px;
+      font-size: 16px;
+      color: #000;
+      transition: color 0.3s ease;
+
+
+      @media (min-width: 1024px) {
+        font-size: 19px !important;
       }
+    }
+
+    .card-link:hover p {
+      color: #046bd2 !important;
+    }
+
+    .card-link:active p {
+      color: #000 !important;
+    }
+  }
 }
 
 @media (min-width: 620px) {
@@ -132,13 +162,8 @@ max-width: 1240px !important;
     justify-content: space-between;
   }
 
-  .related-posts .related-grid {
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
-
   .related-posts .card {
-    width: 48%;
+    width: calc(50% - 8px);
   }
 }
 
@@ -170,10 +195,11 @@ max-width: 1240px !important;
   }
 
   .related-posts .card {
-    width: 32%;
+    width: calc(33.33% - 10px);
   }
+
   .post-navigation .prev a,
-.post-navigation .next a {
-  font-size: 16px !important;
-}
+  .post-navigation .next a {
+    font-size: 16px !important;
+  }
 }
