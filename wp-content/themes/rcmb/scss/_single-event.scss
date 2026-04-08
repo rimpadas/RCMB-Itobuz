@@ -125,9 +125,14 @@ padding: 0px 10px;
 
       p {
         margin-top: 12px;
-        font-size: 18px;
+        font-size: 20px !important;
         color: #000;
+        transition: color 0.3s ease;
+
+        &:hover {
+          color: #046bd2 !important;
       }
     }
+  }
   }
 }
