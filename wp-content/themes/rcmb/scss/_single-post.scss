@@ -114,6 +114,11 @@ max-width: 1240px !important;
   margin-top: 12px;
   font-size: 18px;
   color: #000;
+  transition: color 0.3s ease;
+
+        &:hover {
+          color: #046bd2 !important;
+      }
 }
 
 @media (min-width: 620px) {
