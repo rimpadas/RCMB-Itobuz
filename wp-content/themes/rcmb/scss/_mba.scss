@@ -1,0 +1,42 @@
+
+  .academicCard {
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.05) !important;
+    max-width: 1240px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+
+    @media (min-width: 768px) {
+          .cta-left {
+    position: relative;
+    padding-right: 30px;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 5%;
+      right: 0;
+      width: 1px;
+      height: 85%;
+      background: #DDDDDD;
+    }
+  }
+
+  .cta-right {
+    padding-left: 20px;
+  }
+    }
+}
+
+.page-id-2136 .uagb-modal-popup-wrap,
+.page-id-2236 .uagb-modal-popup-wrap {
+
+  width: 80% !important;
+
+  @media (min-width: 768px) {
+    width: auto !important;
+  }
+}

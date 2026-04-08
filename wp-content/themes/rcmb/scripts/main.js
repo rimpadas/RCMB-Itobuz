@@ -15,34 +15,38 @@ jQuery(document).ready(function($) {
 });
 
 jQuery(document).ready(function ($) {
-
-  // Faculty search
+   // Faculty search
   function initFacultySearch(sectionSelector) {
+
     $(sectionSelector).each(function () {
+
       const $section = $(this);
-      const $searchInput = $section.find('.wp-block-search__input');
-      const $cards = $section.find('.facultyTeamMember');
-      const $noDataBlock = $section.find('.noDataFound');
+
+      const $searchInput = $section.find('.wp-block-search__input').first();
+      if (!$searchInput.length) return;
+
+      // Find the correct wrapper that contains cards
+      const $wrapper = $searchInput.closest(sectionSelector);
+
+      const $cards = $wrapper.find('.facultyTeamMember');
+      const $noDataBlock = $wrapper.find('.noDataFound');
 
       $noDataBlock.hide();
 
-      if (!$searchInput.length) return;
-
-      // Stop WordPress search redirect
-      const $form = $searchInput.closest('form');
-      if ($form.length) {
-        $form.on('submit', function (e) {
-          e.preventDefault();
-        });
-      }
+      // Prevent form submit
+      $searchInput.closest('form').on('submit', function (e) {
+        e.preventDefault();
+      });
 
       $searchInput.on('input', function () {
+
         const value = $(this).val().toLowerCase().trim();
         let matchCount = 0;
 
         $cards.each(function () {
           const isMatch = $(this).text().toLowerCase().includes(value);
           $(this).toggle(isMatch);
+
           if (isMatch) matchCount++;
         });
 
@@ -52,6 +56,7 @@ jQuery(document).ready(function ($) {
           $noDataBlock.hide();
         }
       });
+
     });
   }
 
@@ -267,5 +272,12 @@ jQuery(document).ready(function ($) {
     captchaField.appendTo('.enquiry-form-row-two');
   }
 
+});
+
+// remove focus from outline buttons after click
+jQuery(document).ready(function ($) {
+  $(document).on('mouseup touchend', '.outline-btn a', function () {
+    this.blur();
+  });
 });
 

@@ -84,6 +84,11 @@
       width: 100%;
     }
 
+    .wp-block-search__label {
+
+      display: none !important;
+    }
+
     .wp-block-search__inside-wrapper {
       width: 50%;
       outline: none;

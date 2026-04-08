@@ -460,24 +460,26 @@
         position: relative;
         overflow: hidden;
 
-        &:hover {
+        &:hover,
+        &:focus,
+        &:active {
+            .uagb-button__link {
+                color: #fff !important;
+            }
+
+            .uagb-button__icon svg {
+                fill: #fff !important;
+            }
+
             &::before {
                 width: 200%;
                 height: 200%;
             }
         }
 
-        &:focus {
+        &:focus:not(:focus-visible) {
             outline: none;
-            border-color: #000000 !important;
-
-            .uagb-button__link {
-                color: #000000 !important;
-            }
-
-            .uagb-button__icon>svg {
-                fill: #000000 !important;
-            }
+            box-shadow: none;
         }
 
         &::before {
