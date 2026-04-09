@@ -211,9 +211,6 @@
             background-color: #ffffff;
         }
     }
-    &:focus {
-        display: none !important;
-    }
 }
 
 
@@ -233,9 +230,6 @@
     &:hover {
         color: #ffffff !important;
         border-color: #ffffff !important;
-    }
-    &:focus {
-        display: none !important;
     }
 }
 
