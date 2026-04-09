@@ -75,10 +75,16 @@ padding: 0px 10px;
 
 .event-navigation {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   margin: 40px 0;
   border-top: 1px solid #eee;
   padding-top: 20px;
+  gap: 10px;
+
+  @media (min-width: 620px) {
+    flex-direction: row;
+    justify-content: space-between;
+  }
  
 
   .prev,
