@@ -80,7 +80,7 @@ function rcmb_events_listing_shortcode() {
                     <?php echo wp_trim_words(get_the_excerpt(), 28); ?>
                 </p>
 
-                <div class="event-meta">
+                <div class="event-meta-section">
                     <div class="info-grid">
                         <?php if ($event_date): ?>
                             <p class="date"><?php echo date('F j, Y', strtotime($event_date)); ?></p>
@@ -102,7 +102,7 @@ function rcmb_events_listing_shortcode() {
                     </p>
                 </div>
 
-                <div class="info-grid button-grid">
+                <div class="button-grid">
                     <a href="https://apply.rcmb.in/" target="_blank" class="btn-register">
                         <span>Register Now</span>
                     </a>

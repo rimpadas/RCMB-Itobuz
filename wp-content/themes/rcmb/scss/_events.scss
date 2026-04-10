@@ -1,12 +1,9 @@
 .event-section {
     font-family: "Inter", sans-serif;
+    padding: 20px 0;
 
-    @media (max-width: 992px) {
+    @media (min-width: 992px) {
         padding: 80px 0
-    }
-
-    @media (max-width: 576px) {
-        padding: 60px 0;
     }
 
     .blog-no-results {
@@ -15,10 +12,10 @@
 
     .featured-event {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(1, 1fr);
 
-        @media (max-width: 576px) {
-            display: initial;
+        @media (min-width: 768px) {
+            grid-template-columns: repeat(2, 1fr);
         }
 
         gap: 20px;
@@ -55,12 +52,19 @@
         font-size: 14px;
         display: inline-block;
         border-radius: 5px;
+        margin-bottom: 10px;
+
+        @media (min-width: 768px) {
+            margin-bottom: 0px;
+        }
+
     }
 
     .featured-content {
         h2 {
             margin: 20px 0 10px;
             max-width: 95%;
+            font-size: 32px;
         }
 
         .excerpt {
@@ -68,12 +72,22 @@
             margin-bottom: 40px;
             color: #6A7282;
             max-width: 95%;
+
+            @media (min-width: 1024px) {
+                margin-bottom: 20px;
+            }
         }
     }
 
     .info-grid {
         display: flex;
-        gap: 20px;
+        flex-direction: column;
+        gap: 10px;
+
+        @media (min-width: 768px) {
+            flex-direction: row;
+            gap: 20px;
+        }
 
         p {
             position: relative;
@@ -100,6 +114,7 @@
     }
 
     .button-grid {
+        display: flex;
         gap: 10px;
     }
 
@@ -328,5 +343,42 @@
 .rcmb-pagination {
     grid-column: 1 / -1;
     text-align: center;
-    margin-top: 50px;
+    margin-top: 20px;
+
+    @media (min-width: 768px) {
+        margin-top: 50px;
+    }
+
+
 }
+
+.event-meta-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 16px;
+  color: #4D4D4D;
+  margin-bottom: 10px;
+  font-weight: 500;
+  padding: 20px 0;
+
+  @media (min-width: 1024px) {
+      padding-bottom: 0px;
+  }
+
+  @media (min-width: 1024px) {
+      flex-direction: row;
+      gap: 20px;
+      align-items: center;
+  }
+}
+
+// .featured-content-section {
+//   color: #4A5565;
+//   font-size: 16px;
+//   margin-bottom: 20px;
+
+//    @media (min-width: 1024px) {
+//       padding-bottom: 60px;
+//   }
+// }
