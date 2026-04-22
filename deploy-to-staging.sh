@@ -231,7 +231,7 @@ EOF
     print_success "Database imported and URLs replaced successfully"
 }
 
-cleanup_local() {
+# cleanup_local() {
     print_header "Cleaning Up Local Files"
     
     if [ -f "$LOCAL_PROJECT_PATH/db.sql" ]; then
@@ -276,10 +276,10 @@ main() {
     
     validate_environment
     sync_wp_content
-    export_local_database
-    sync_database
-    import_and_replace_urls
-    cleanup_local
+    # export_local_database
+    # sync_database
+    # import_and_replace_urls
+    # cleanup_local
     
     # Calculate deployment time
     END_TIME=$(date +%s)
