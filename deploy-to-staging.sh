@@ -232,15 +232,15 @@ EOF
 }
 
 # cleanup_local() {
-    print_header "Cleaning Up Local Files"
+#     print_header "Cleaning Up Local Files"
     
-    if [ -f "$LOCAL_PROJECT_PATH/db.sql" ]; then
-        rm -f "$LOCAL_PROJECT_PATH/db.sql"
-        print_success "Local db.sql file removed"
-    else
-        print_info "No local db.sql file to clean up"
-    fi
-}
+#     if [ -f "$LOCAL_PROJECT_PATH/db.sql" ]; then
+#         rm -f "$LOCAL_PROJECT_PATH/db.sql"
+#         print_success "Local db.sql file removed"
+#     else
+#         print_info "No local db.sql file to clean up"
+#     fi
+# }
 
 # ================================================================
 # MAIN DEPLOYMENT FLOW
