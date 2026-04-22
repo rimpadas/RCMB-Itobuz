@@ -46,7 +46,8 @@
 
 .brand-logo {
     max-width: 116px;
-    height: auto;
+    /* height: auto; */
+    max-height: 116px;
 }
 
 @media (max-width: 1024px) {
