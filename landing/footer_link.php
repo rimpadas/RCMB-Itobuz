@@ -1,0 +1,11 @@
+<script src="js/jquery.min.js"></script>
+<script src="js/jquery.magnific-popup.min.js"></script>
+<script src="js/bootstrap.bundle.min.js"></script>
+<script src="js/flickity.pkgd.min.js"></script>
+<script src="js/aos.js"></script>
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/ScrollToPlugin.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/swiper.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
