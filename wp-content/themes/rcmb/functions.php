@@ -91,7 +91,7 @@ gtag('config', 'G-RLM8WFT8T4');
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
     j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-XXXX');
+    })(window,document,'script','dataLayer','GTM-N8WP557T');
 </script>
 <!-- End Google Tag Manager -->
 <?php
@@ -101,7 +101,7 @@ add_action('wp_body_open', function () {
 ?>
 <!-- Google Tag Manager (noscript) -->
 <noscript>
-    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXX"
+    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N8WP557T"
     height="0" width="0" style="display:none;visibility:hidden"></iframe>
 </noscript>
 <!-- End Google Tag Manager (noscript) -->
