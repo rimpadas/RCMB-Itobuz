@@ -26,7 +26,7 @@ wp-content/*/*
 !wp-content/themes/rcmb
 
 # Include plugins
-#!wp-content/plugins/wp_twig_lazy_blocks
+!wp-content/plugins/rcmb-webhook
 # !wp-content/plugins/astra-addon
 # !wp-content/plugins/astra-pro-sites
 # !wp-content/plugins/spectra-pro
