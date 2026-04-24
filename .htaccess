@@ -1,0 +1,45 @@
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+
+# 301 Redirects
+
+	RewriteRule ^governing_body\.php$ /governing-body/ [R=301,L]
+	RewriteRule ^placement2025\.php$ /placement-highlights/ [R=301,L]
+	RewriteRule ^news_events\.php$ /news-events/ [R=301,L]
+	RewriteRule ^placementhighlight\.php$ /placement-highlights/ [R=301,L]
+	RewriteRule ^mba\.php$ /mba-admission/ [R=301,L]
+	RewriteRule ^contact\.php$ /contact/ [R=301,L]
+	RewriteRule ^faculty\.php$ /domestic-faculty/ [R=301,L]
+	RewriteRule ^index\.php$ / [R=301,L]
+	RewriteRule ^rank2\.php$ /ranking-accreditation/ [R=301,L]
+	RewriteRule ^bootcamps\.php$ /bootcamps/ [R=301,L]
+	RewriteRule ^internationalfaculty\.php$ /international-faculty/ [R=301,L]
+	RewriteRule ^infrastructure\.php$ /infrastructure/ [R=301,L]
+	RewriteRule ^about\.php$ /why-choose-rcmb/ [R=301,L]
+	RewriteRule ^fee_structure\.php$ /fee-structure [R=301,L]
+	RewriteRule ^admission\.php$ /admission-process/ [R=301,L]
+	RewriteRule ^pgdm\.php$ /pgdm-admission/ [R=301,L]
+	RewriteRule ^placement2024\.php$ /placement-highlights/ [R=301,L]
+	RewriteRule ^about_rcmb\.php$ /why-choose-rcmb/ [R=301,L]
+	RewriteRule ^life_at_rcmb\.php$ /life-at-rcmb/ [R=301,L]
+	RewriteRule ^hostel_facility\.php$ /accommodation/ [R=301,L]
+	RewriteRule ^placement2023\.php$ /placement-highlights/ [R=301,L]
+	RewriteRule ^index$ / [R=301,L]
+
+</IfModule>
+
+# BEGIN WordPress
+# The directives (lines) between "BEGIN WordPress" and "END WordPress" are
+# dynamically generated, and should only be modified via WordPress filters.
+# Any changes to the directives between these markers will be overwritten.
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+	RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+	RewriteBase /
+	RewriteRule ^index\.php$ - [L]
+	RewriteCond %{REQUEST_FILENAME} !-f
+	RewriteCond %{REQUEST_FILENAME} !-d
+	RewriteRule . /index.php [L]
+</IfModule>
+
+# END WordPress
