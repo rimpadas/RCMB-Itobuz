@@ -14,7 +14,6 @@ $autoload = plugin_dir_path(__FILE__) . 'vendor/autoload.php';
 
 if (file_exists($autoload)) {
     require_once $autoload;
-    error_log('RCMB: autoload loaded');
 } else {
     error_log('RCMB: autoload NOT found');
     return;
@@ -22,15 +21,12 @@ if (file_exists($autoload)) {
 
 use libphonenumber\PhoneNumberUtil;
 
-// Debug: confirm plugin loads
-error_log('RCMB plugin loaded');
-
 // Hook for ALL forms first (safer)
 add_action('wpforms_process_complete', 'rcmb_nopaperforms_webhook', 10, 4);
 
 function rcmb_nopaperforms_webhook($fields, $entry, $form_data, $entry_id) {
 
-    error_log('RCMB: WPForms fired for form ID: ' . $form_data['id']);
+    error_log('RCMB: WPForms fired for form ID: ' . json_encode($form_data));
 
     // Restrict to your form
     if ((int)$form_data['id'] !== 401) {
@@ -122,8 +118,8 @@ function rcmb_nopaperforms_webhook($fields, $entry, $form_data, $entry_id) {
         'name'                 => $fields[1]['value'] ?? '',
         'email'                => $fields[2]['value'] ?? '',
         'search_criteria'      => 'email',
-        'state'                => $fields[5]['value'] ?? '',
-        'city'                 => $fields[7]['value'] ?? '',
+        'state'                => $fields[16]['value'] ?? '',
+        'city'                 => $fields[17]['value'] ?? '',
         'campus'               => $fields[8]['value'] ?? '',
         'mobile'               => $mobile,
         'country_calling_code' => $country_calling_code,
@@ -379,4 +375,51 @@ add_action('pre_get_posts', function ($query) {
 
         $query->set('meta_query', $meta_query);
     }
+});
+
+add_action('wp_ajax_rcmb_get_cities_by_state', 'rcmb_get_cities_by_state');
+add_action('wp_ajax_nopriv_rcmb_get_cities_by_state', 'rcmb_get_cities_by_state');
+
+function rcmb_get_cities_by_state() {
+    check_ajax_referer('rcmb_city_nonce', 'nonce');
+
+    $state = sanitize_text_field($_POST['state'] ?? '');
+
+    $state_slug = sanitize_title($state);
+
+    $data_file = plugin_dir_path(__FILE__) . 'includes/data/cities/' . $state_slug . '.php';
+
+    if (!file_exists($data_file)) {
+        wp_send_json_error('No cities found');
+    }
+
+    $cities = require $data_file;
+
+    wp_send_json_success(is_array($cities) ? $cities : []);
+}
+
+add_action('wp_enqueue_scripts', function () {
+
+    wp_enqueue_script(
+
+        'rcmb-state-city',
+
+        plugin_dir_url(__FILE__) . 'assets/js/state-city.js',
+
+        [],
+
+        '1.0.0',
+
+        true
+
+    );
+
+    wp_localize_script('rcmb-state-city', 'RCMB_STATE_CITY', [
+
+        'ajaxUrl' => admin_url('admin-ajax.php'),
+
+        'nonce'   => wp_create_nonce('rcmb_city_nonce'),
+
+    ]);
+
 });

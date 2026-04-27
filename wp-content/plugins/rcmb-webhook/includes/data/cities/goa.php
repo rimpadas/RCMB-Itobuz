@@ -1,0 +1,25 @@
+<?php
+
+return array (
+  0 => 'Aradi Socorro',
+  1 => 'Bardez',
+  2 => 'Bicholim',
+  3 => 'Canacona',
+  4 => 'Curchorem',
+  5 => 'Mapusa',
+  6 => 'Margao',
+  7 => 'Mormugao',
+  8 => 'Old Goa',
+  9 => 'Panjim',
+  10 => 'Pernem',
+  11 => 'Ponda',
+  12 => 'Quepem',
+  13 => 'Salcete',
+  14 => 'Salvador do Mundo',
+  15 => 'Sanguem',
+  16 => 'Sanquelim',
+  17 => 'Satari',
+  18 => 'Tiswadi',
+  19 => 'Vasco Da Gama',
+  20 => 'Vodlemol Cacora',
+);

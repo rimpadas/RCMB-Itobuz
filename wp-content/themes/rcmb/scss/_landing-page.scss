@@ -194,41 +194,65 @@ input[type="button"] {
 
 }
 
-// enquiry form custom structure
-.enquiry-form-row-one,
-.enquiry-form-row-two {
-  display: flex;
-  gap: 20px;
+.wpforms-container-full {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+.wpforms-field-container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 20px;
+  row-gap: 16px;
 }
 
-.enquiry-form-row-one .half-field,
-.enquiry-form-row-two .half-field {
-  width: 50%;
+/* Make normal fields full width */
+.wpforms-field {
+  grid-column: 1 / -1;
 }
 
-.enquiry-form-row-one input,
-.enquiry-form-row-two input {
-  width: 100%;
+/* State + City same row */
+#wpforms-401-field_16-container {
+  grid-column: 1;
+  width: 100% !important;
 }
 
+#wpforms-401-field_17-container {
+  grid-column: 2;
+  width: 100% !important;
+}
+
+/* Program + Captcha same row */
+#wpforms-401-field_8-container {
+  grid-column: 1;
+}
+
+#wpforms-401-field_11-container {
+  grid-column: 2;
+}
+
+/* Inputs full width */
+.wpforms-field-container input:not([type="checkbox"]),
+.wpforms-field-container select,
+.wpforms-field-container .iti {
+  width: 100% !important;
+}
+
+/* Honeypot / hidden fields should stay hidden */
+#wpforms-401-field_3-container,
+#wpforms-401-field_5-container {
+  display: none !important;
+}
+
+/* Mobile */
 @media (max-width: 767px) {
-  .enquiry-form-row-one,
-  .enquiry-form-row-two {
-    flex-direction: column;
+  .wpforms-field-container {
+    grid-template-columns: 1fr;
   }
 
-  .enquiry-form-row-one .half-field,
-  .enquiry-form-row-two .half-field {
-    width: 100%;
-  }
-}
-
-@media (min-width: 1300px) {
-  .wpforms-captcha-math input {
-    width: 100% !important;
-    max-width: 77% !important;
+  #wpforms-401-field_16-container,
+  #wpforms-401-field_17-container,
+  #wpforms-401-field_8-container,
+  #wpforms-401-field_11-container {
+    grid-column: 1 / -1;
   }
 }
-
-
-
