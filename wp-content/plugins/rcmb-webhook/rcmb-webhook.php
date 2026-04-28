@@ -89,15 +89,15 @@ function rcmb_nopaperforms_webhook($fields, $entry, $form_data, $entry_id) {
 
         parse_str($query, $query_params);
 
-        if ($utm_source === '' && !empty($query_params['utm_source'])) {
+        if (!empty($query_params['utm_source'])) {
             $utm_source = sanitize_text_field($query_params['utm_source']);
         }
 
-        if ($utm_medium === '' && !empty($query_params['utm_medium'])) {
+        if (!empty($query_params['utm_medium'])) {
             $utm_medium = sanitize_text_field($query_params['utm_medium']);
         }
 
-        if ($utm_campaign === '' && !empty($query_params['utm_campaign'])) {
+        if (!empty($query_params['utm_campaign'])) {
             $utm_campaign = sanitize_text_field($query_params['utm_campaign']);
         }
 
