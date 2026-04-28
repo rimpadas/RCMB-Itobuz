@@ -59,7 +59,7 @@ function rcmb_nopaperforms_webhook($fields, $entry, $form_data, $entry_id) {
         return;
     }
 
-    $utm_source = '';
+    $utm_source = 'Direct';
     $utm_medium = '';
     $utm_campaign = '';
 
