@@ -82,9 +82,10 @@ document.addEventListener('DOMContentLoaded', function () {
     $.validator.addMethod(
       'rcmbNameOnly',
       function (value, element) {
-        return this.optional(element) || /^[A-Za-z\s]+$/.test(value);
+        const trimmed = $.trim(value);
+        return this.optional(element) || (trimmed.length > 0 && /^[A-Za-z\s]+$/.test(trimmed));
       },
-      'Name should contain only alphabets and spaces.'
+      'Name should contain only alphabets.'
     );
 
     $('#wpforms-401-field_1').rules('add', {
