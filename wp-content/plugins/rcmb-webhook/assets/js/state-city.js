@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
-  const stateField = document.querySelector('#wpforms-401-field_16');
-  const cityField = document.querySelector('#wpforms-401-field_17');
+  const stateField = document.querySelector('#wpforms-401-field_22');
+  const cityField = document.querySelector('#wpforms-401-field_23');
 
   if (!stateField || !cityField || !window.RCMB_STATE_CITY) return;
 
