@@ -42,7 +42,8 @@ function rcmb_program_list_latest_shortcode($atts) {
             <article class="program-item">
                 <?php if (has_post_thumbnail()) : ?>
                     <div class="program-thumbnail">
-                        <a href="<?php the_permalink(); ?>">
+                        
+                        <a href="<?php echo esc_url(get_field('redirect_url')); ?>">
                             <?php the_post_thumbnail('medium'); ?>
                         </a>
                     </div>
@@ -55,7 +56,7 @@ function rcmb_program_list_latest_shortcode($atts) {
                         </div>
                     <?php endif; ?>
                     <h3 class="program-title">
-                        <a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
+                        <a href="<?php echo esc_url(get_field('redirect_url')); ?>"><?php the_title(); ?></a>
                     </h3>
                     
                     <div class="program-meta">
