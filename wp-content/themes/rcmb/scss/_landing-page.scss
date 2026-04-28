@@ -205,6 +205,11 @@ input[type="button"] {
   row-gap: 16px;
 }
 
+.wpforms-container .wpforms-field {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
 /* Make normal fields full width */
 .wpforms-field {
   grid-column: 1 / -1;
