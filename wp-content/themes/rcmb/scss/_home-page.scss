@@ -915,3 +915,10 @@ p {
         padding: 0 14px;
     }
 }
+
+@media (min-width: 922px) {
+  .blog [class^="astra-advanced-hook-"],
+  .blog [class*="astra-advanced-hook-"] {
+    width: 100% !important;
+  }
+}
