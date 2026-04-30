@@ -1,8 +1,8 @@
 <?php
 $servername = "localhost";
-$username = "rcmbindbuser"; 
-$password = "TX1FAmWU8DvuLJn1fu"; 
-$dbname = "rcmbindb"; 
+$username = "u214808607_rcmbindbuser";
+$password = "TX1FAmWU8DvuLJn1fu";
+$dbname = "u214808607_rcmbindb";
 
 $conn = new mysqli($servername, $username, $password, $dbname);
 
