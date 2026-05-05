@@ -1,0 +1,29 @@
+cache/
+*/cache/
+*.log
+logs/
+*/logs/
+*.tmp
+*.zip
+.DS_Store
+node_modules/
+vendor/
+.git/
+
+# WP Optimize
+wp-optimize-cache/
+*/wp-optimize-cache/
+
+# UpdraftPlus
+updraft/
+*/updraft/
+updraftplus/
+*/updraftplus/
+
+# Common backup/cache dirs used by plugins
+backup*/
+*/backup*/
+backups*/
+*/backups*/
+cache-*/
+*/cache-*/
