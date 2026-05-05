@@ -414,12 +414,21 @@ add_action('wp_enqueue_scripts', function () {
 
     );
 
-    wp_localize_script('rcmb-state-city', 'RCMB_STATE_CITY', [
-
-        'ajaxUrl' => admin_url('admin-ajax.php'),
-
-        'nonce'   => wp_create_nonce('rcmb_city_nonce'),
-
-    ]);
+    wp_add_inline_script(
+        'rcmb-state-city',
+        'window.RCMB_STATE_CITY = ' . wp_json_encode([
+            'ajaxUrl' => admin_url('admin-ajax.php'),
+            'nonce'   => wp_create_nonce('rcmb_city_nonce'),
+        ]) . ';',
+        'before'
+    );
 
 });
+
+add_filter('script_loader_tag', function ($tag, $handle, $src) {
+    if ($handle !== 'rcmb-state-city') {
+        return $tag;
+    }
+
+    return str_replace('<script ', '<script data-no-optimize="1" ', $tag);
+}, 10, 3);

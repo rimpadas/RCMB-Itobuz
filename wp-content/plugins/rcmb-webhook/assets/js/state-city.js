@@ -79,17 +79,21 @@ document.addEventListener('DOMContentLoaded', function () {
 
 document.addEventListener('DOMContentLoaded', function () {
   jQuery(function ($) {
-    $.validator.addMethod(
-      'rcmbNameOnly',
-      function (value, element) {
-        const trimmed = $.trim(value);
-        return this.optional(element) || (trimmed.length > 0 && /^[A-Za-z\s]+$/.test(trimmed));
-      },
-      'Name should contain only alphabets.'
-    );
+    const element = document.querySelector('#wpforms-form-401');
 
-    $('#wpforms-401-field_1').rules('add', {
-      rcmbNameOnly: true
-    });
+    if (element) {
+      $.validator.addMethod(
+        'rcmbNameOnly',
+        function (value, element) {
+          const trimmed = $.trim(value);
+          return this.optional(element) || (trimmed.length > 0 && /^[A-Za-z\s]+$/.test(trimmed));
+        },
+        'Name should contain only alphabets.'
+      );
+  
+      $('#wpforms-401-field_1').rules('add', {
+        rcmbNameOnly: true
+      });
+    }
   });
 });
