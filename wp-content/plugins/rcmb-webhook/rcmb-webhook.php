@@ -22,11 +22,11 @@ if (file_exists($autoload)) {
 use libphonenumber\PhoneNumberUtil;
 
 // Hook for ALL forms first (safer)
-add_action('wpforms_process_complete', 'rcmb_nopaperforms_webhook', 10, 4);
+add_action('wpforms_process', 'rcmb_nopaperforms_webhook', 20, 3);
 
-function rcmb_nopaperforms_webhook($fields, $entry, $form_data, $entry_id) {
+function rcmb_nopaperforms_webhook($fields, $entry, $form_data) {
 
-    error_log('RCMB: WPForms fired for form ID: ' . json_encode($form_data));
+    error_log('RCMB: WPForms fired for form ID: ' . ($form_data['id'] ?? 'unknown'));
 
     // Restrict to your form
     if ((int)$form_data['id'] !== 401) {
@@ -140,15 +140,114 @@ function rcmb_nopaperforms_webhook($fields, $entry, $form_data, $entry_id) {
         'body' => wp_json_encode($payload),
     ]);
 
-    rcmb_save_webhook_log($entry_id, $form_data['id'] ?? '', $payload, $response);
+    if (is_wp_error($response)) {
+        // WordPress HTTP layer failed (timeout, DNS, SSL, etc.) — never reached NoPaperForms
+        error_log('RCMB [WP_Error] code='    . $response->get_error_code());
+        error_log('RCMB [WP_Error] message=' . $response->get_error_message());
+    } else {
+        $resp_code = wp_remote_retrieve_response_code($response);
+        $resp_body = wp_remote_retrieve_body($response);
+        $decoded   = json_decode($resp_body, true);
+
+        error_log('RCMB [API] HTTP code: '    . $resp_code);
+        error_log('RCMB [API] raw body: '     . $resp_body);
+
+        if (is_array($decoded)) {
+            error_log('RCMB [API] status: '   . ($decoded['status']  ?? 'n/a'));
+            error_log('RCMB [API] message: '  . ($decoded['message'] ?? 'n/a'));
+
+            if (!empty($decoded['data']['lead_id'])) {
+                error_log('RCMB [API] lead_id: ' . $decoded['data']['lead_id']);
+            }
+
+            if (!empty($decoded['data']['error_list'])) {
+                foreach ($decoded['data']['error_list'] as $field => $errors) {
+                    $detail = is_array($errors) ? implode(', ', $errors) : (string) $errors;
+                    error_log('RCMB [API] error_list[' . $field . ']: ' . $detail);
+                }
+            }
+        } else {
+            error_log('RCMB [API] body could not be JSON-decoded');
+        }
+    }
+
+    // --- Error detection & redirect blocking ---
+    $api_failed   = false;
+    $user_message = '';
+    $console_data = [];
 
     if (is_wp_error($response)) {
-        error_log('RCMB error: ' . $response->get_error_message());
+        $api_failed   = true;
+        $user_message = 'Could not reach the server. Please try again.';
+        $console_data = [
+            'wp_error_code'    => $response->get_error_code(),
+            'wp_error_message' => $response->get_error_message(),
+        ];
     } else {
-        error_log('RCMB response code: ' . wp_remote_retrieve_response_code($response));
-        error_log('RCMB response body: ' . wp_remote_retrieve_body($response));
+        $r_code    = (int) wp_remote_retrieve_response_code($response);
+        $r_decoded = json_decode(wp_remote_retrieve_body($response), true);
+
+        if ($r_code >= 400 || (isset($r_decoded['status']) && !$r_decoded['status'])) {
+            $api_failed   = true;
+            $console_data = ['http_code' => $r_code, 'response' => $r_decoded];
+
+            if (!empty($r_decoded['data']['error_list'])) {
+                $parts = [];
+                foreach ($r_decoded['data']['error_list'] as $field => $errors) {
+                    $parts[] = is_array($errors) ? implode(', ', $errors) : (string) $errors;
+                }
+                $raw_message  = implode(' ', $parts);
+                $user_message = (stripos($raw_message, 'course is required') !== false)
+                    ? 'You have already submitted an enquiry. Our team will get in touch with you soon.'
+                    : $raw_message;
+            } else {
+                $user_message = $r_decoded['message'] ?? 'Submission failed. Please try again.';
+            }
+        }
     }
+
+    if ($api_failed) {
+        // Output console.error on the same page (redirect is blocked, same PHP request)
+        add_action('wp_footer', function () use ($console_data) {
+            echo '<script>console.group("RCMB Webhook Error"); console.error(' . wp_json_encode($console_data) . '); console.groupEnd();</script>' . "\n";
+        });
+
+        // Inject WPForms header error — this blocks the thank-you redirect
+        wpforms()->process->errors[$form_data['id']]['header'] = sanitize_text_field($user_message);
+
+        // Log the failed attempt (no WPForms entry_id — entry was never saved)
+        rcmb_save_webhook_log(0, $form_data['id'] ?? '', $payload, $response);
+        return;
+    }
+
+    // Success: cache payload+response so the complete hook can log with the real entry_id
+    rcmb_webhook_cache((int) $form_data['id'], ['payload' => $payload, 'response' => $response]);
 }
+
+/**
+ * Shared in-process cache between the two hooks (same PHP request, static variable).
+ */
+function rcmb_webhook_cache($form_id, $data = null) {
+    static $cache = [];
+    if ($data !== null) {
+        $cache[$form_id] = $data;
+    }
+    return $cache[$form_id] ?? null;
+}
+
+// Secondary hook: only fires on successful submissions (entry saved, no errors injected)
+add_action('wpforms_process_complete', 'rcmb_nopaperforms_log_webhook', 10, 4);
+function rcmb_nopaperforms_log_webhook($fields, $entry, $form_data, $entry_id) {
+    if ((int) $form_data['id'] !== 401) {
+        return;
+    }
+    $cached = rcmb_webhook_cache((int) $form_data['id']);
+    if (!$cached) {
+        return;
+    }
+    rcmb_save_webhook_log($entry_id, $form_data['id'], $cached['payload'], $cached['response']);
+}
+
 add_action('init', function () {
     register_post_type('rcmb_webhook_log', [
         'labels' => [
