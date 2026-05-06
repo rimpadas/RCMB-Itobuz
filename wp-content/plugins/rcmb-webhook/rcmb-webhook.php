@@ -241,7 +241,7 @@ function rcmb_nopaperforms_webhook($fields, $entry, $form_data) {
                 }
                 $raw_message  = implode(' ', $parts);
                 $user_message = (stripos($raw_message, 'course is required') !== false)
-                    ? 'Your details are already with us.'
+                    ? 'Your phone number or email address is already registered with us.'
                     : $raw_message;
             } else {
                 $user_message = $r_decoded['message'] ?? 'Submission failed. Please try again.';
