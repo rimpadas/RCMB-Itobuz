@@ -21,6 +21,49 @@ if (file_exists($autoload)) {
 
 use libphonenumber\PhoneNumberUtil;
 
+function rcmb_utm_keys() {
+    return [
+        'utm_source',
+        'utm_medium',
+        'utm_campaign',
+        'utm_term',
+        'utm_content',
+    ];
+}
+
+add_action('init', function () {
+    foreach (rcmb_utm_keys() as $key) {
+        if (empty($_GET[$key])) {
+            continue;
+        }
+
+        $value = sanitize_text_field(wp_unslash($_GET[$key]));
+
+        setcookie(
+            'rcmb_' . $key,
+            $value,
+            time() + (30 * DAY_IN_SECONDS),
+            COOKIEPATH ?: '/',
+            COOKIE_DOMAIN,
+            is_ssl(),
+            true
+        );
+
+        $_COOKIE['rcmb_' . $key] = $value;
+    }
+});
+
+function rcmb_get_utm_value($key, $default = '') {
+    $cookie_key = 'rcmb_' . $key;
+
+    if (empty($_COOKIE[$cookie_key])) {
+        return $default;
+    }
+
+    return sanitize_text_field(wp_unslash($_COOKIE[$cookie_key]));
+}
+
+
 // Hook for ALL forms first (safer)
 add_action('wpforms_process', 'rcmb_nopaperforms_webhook', 20, 3);
 
@@ -59,9 +102,9 @@ function rcmb_nopaperforms_webhook($fields, $entry, $form_data) {
         return;
     }
 
-    $utm_source = 'Direct';
-    $utm_medium = '';
-    $utm_campaign = '';
+    $utm_source = rcmb_get_utm_value('utm_source', 'Direct');
+    $utm_medium = rcmb_get_utm_value('utm_medium');
+    $utm_campaign = rcmb_get_utm_value('utm_campaign');
 
     $candidate_urls = [];
 
@@ -198,7 +241,7 @@ function rcmb_nopaperforms_webhook($fields, $entry, $form_data) {
                 }
                 $raw_message  = implode(' ', $parts);
                 $user_message = (stripos($raw_message, 'course is required') !== false)
-                    ? 'You have already submitted an enquiry. Our team will get in touch with you soon.'
+                    ? 'Your details are already with us.'
                     : $raw_message;
             } else {
                 $user_message = $r_decoded['message'] ?? 'Submission failed. Please try again.';
