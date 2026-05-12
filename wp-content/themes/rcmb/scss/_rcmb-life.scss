@@ -55,12 +55,42 @@
 }
 
 .annualSportsSlider {
+
     .swiper-wrapper {
         @media (max-width: 767px) {
             min-height: 200px !important;
             margin-top: 20px !important;
             margin-bottom: 50px !important;
         }
+    }
 
+    .swiper-slide {
+        height: auto !important;
+    }
+
+    .swiper-content,
+    .uagb-container-inner-blocks-wrap,
+    .wp-block-uagb-container,
+    .wp-block-uagb-image,
+    .wp-block-uagb-image__figure {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .wp-block-uagb-image {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .wp-block-uagb-image__figure {
+        margin: 0;
+        display: block;
+    }
+
+    .wp-block-uagb-image__figure img {
+        width: 100% !important;
+        height: auto !important;
+        display: block;
+        object-fit: cover;
     }
 }
