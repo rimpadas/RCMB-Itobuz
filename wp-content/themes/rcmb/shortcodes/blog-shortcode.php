@@ -43,6 +43,10 @@ function astra_blogs_shortcode() {
         <?php
     $base_args = [
       'post_type' => 'blog',
+            'posts_per_page' => 1,
+            'post_status'    => 'publish',
+            'meta_key'       => 'featured',
+            'meta_value'     => '1',
       's'         => get_search_query(),
     ];
 
@@ -221,4 +225,4 @@ function astra_blogs_shortcode() {
   <?php
   return ob_get_clean();
 }
-add_shortcode('blogs', 'astra_blogs_shortcode');
+add_shortcode('blogs_list', 'astra_blogs_shortcode');

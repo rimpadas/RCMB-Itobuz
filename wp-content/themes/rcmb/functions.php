@@ -5,6 +5,7 @@ if ( !defined( 'ABSPATH' ) ) exit;
 // Include shortcodes
 require_once get_stylesheet_directory() . '/shortcodes/program-shortcode.php';
 require_once get_stylesheet_directory() . '/shortcodes/blog-list-shortcode.php';
+require_once get_stylesheet_directory() . '/shortcodes/blog-shortcode.php';
 require_once get_stylesheet_directory() . '/shortcodes/ajax-handler-blog.php';
 require_once get_stylesheet_directory() . '/shortcodes/upcoming-event.php';
 require_once get_stylesheet_directory() . '/shortcodes/ajax-handler-event.php';
