@@ -203,3 +203,29 @@ body.single-post .ast-container {
     font-size: 16px !important;
   }
 }
+
+.blog-faq-section {
+  margin-top: 60px;
+}
+
+.blog-faq-item {
+  border-bottom: 1px solid #ddd;
+  padding: 16px 0;
+}
+
+.blog-faq-question {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.blog-faq-answer {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.3s ease;
+  padding-top: 10px;
+}
