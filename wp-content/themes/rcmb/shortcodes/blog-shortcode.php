@@ -42,11 +42,7 @@ function astra_blogs_shortcode() {
     <!-- post more than one -->
         <?php
     $base_args = [
-      'post_type' => 'blog',
-            'posts_per_page' => 1,
-            'post_status'    => 'publish',
-            'meta_key'       => 'featured',
-            'meta_value'     => '1',
+     'post_type' => 'blog',
       's'         => get_search_query(),
     ];
 
@@ -75,7 +71,7 @@ function astra_blogs_shortcode() {
       if ($featured_cat) {
 
         $featured = new WP_Query([
-          'post_type' => 'post',
+          'post_type' => 'blog',
           'posts_per_page' => 1,
           'cat' => $featured_cat->term_id,
           'ignore_sticky_posts' => 1,
@@ -158,7 +154,7 @@ function astra_blogs_shortcode() {
         <div class="archive-grid" id="blog-results">
           <?php
           $args = [
-            'post_type' => 'post',
+            'post_type' => 'blog',
             'posts_per_page' => 6,
             'ignore_sticky_posts' => 1,
             'paged' => $paged,
